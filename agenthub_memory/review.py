@@ -19,8 +19,16 @@ def normalized(text):
     return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
+def conflict_value(text):
+    """Keep content after the separator case-sensitive, e.g. mW, MW, paths or IDs."""
+    assignment = unicodedata.normalize("NFKC", text)
+    return re.split(r"[:=]", assignment, maxsplit=1)[-1].strip()
+
+
 def _features(text):
-    return normalized(text), conflict_key(text), {t for t in terms(text) if len(t) > 1}
+    key = conflict_key(text)
+    identity = (key, conflict_value(text) if key else normalized(text))
+    return identity, key, {t for t in terms(text) if len(t) > 1}
 
 
 def _compare(left, right):

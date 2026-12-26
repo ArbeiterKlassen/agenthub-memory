@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>证据检索对照 · AgentHub Memory</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --paper:#faf9f5; --ink:#172e2d; --soft:#50645f; --line:#c6d1c9;
+  --wash:#e6eee6; --good:#216755; --bad:#a34020; --gap:#acb9b9; --track:#dae3da;
+}
+@media(prefers-color-scheme:dark) {
+  :root { --paper:#14201f; --ink:#e7eee7; --soft:#b6c8c0; --line:#3a514b;
+    --wash:#213633; --good:#90dbc1; --bad:#ffac82; --gap:#708683; --track:#3e534f }
+}
+* { box-sizing:border-box }
+body { margin:auto; padding:0 clamp(16px,5vw,68px) 36px; max-width:1100px;
+  background:var(--paper); color:var(--ink); font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums }
+[hidden] { display:none!important }
+header,footer,.line,.filters,.tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+header,footer,.filters { justify-content:space-between }
+header { border-bottom:1px solid var(--line); padding:22px 0; font-weight:650 }
+header small { letter-spacing:.08em }
+h1,h2,p { margin:0 }
+h1 { margin-top:28px; font-size:clamp(28px,4vw,40px); letter-spacing:.02em }
+h2 { font-size:20px; margin:24px 0 8px }
+p,small,footer,caption { color:var(--soft) }
+small,footer,.hint,.state,.settings { font-size:14px }
+button { font:inherit; font-weight:550; color:var(--good); background:none; cursor:pointer;
+  border:1px solid var(--good); border-radius:3px; padding:6px 13px }
+button:hover { background:var(--wash) }
+button.primary,button[aria-pressed=true] { color:var(--paper); background:var(--good) }
+button.primary:hover { opacity:.9 }
+:focus-visible { outline:3px solid var(--bad); outline-offset:3px }
+.sources { margin:24px 0 10px; display:grid; grid-template-columns:1fr 1fr;
+  border-block:1px solid var(--line) }
+.slot { padding:18px 0; min-width:0 }
+.slot + .slot { border-left:1px solid var(--line); padding-left:26px }
+.slot:first-child { padding-right:26px }
+.tools strong { font-size:19px; margin-right:auto }
+.tools button,.filters button { font-size:14px }
+button.clear { border:none; text-decoration:underline; padding:6px 2px }
+.state { margin-top:9px }
+.settings { color:var(--ink); margin-top:4px }
+.warn { color:var(--bad) }
+.ok { color:var(--good) }
+#comparison { font-size:14px; padding:9px 14px; border-left:3px solid var(--good); background:var(--wash) }
+details { margin:18px 0 }
+summary { cursor:pointer; font-weight:600; color:var(--good) }
+details p { margin:8px 0 }
+code { font:14px/1.6 ui-monospace,Consolas,monospace; overflow-wrap:anywhere }
+code.command { display:block; padding:12px 16px; background:var(--wash); user-select:all }
+.filters { margin-top:22px; border-top:1px solid var(--line); padding-top:18px }
+.switch { display:flex }
+.switch button { border-color:var(--line); border-radius:0 }
+.switch button + button { border-left:0 }
+#scope { margin-top:12px; font-size:15px }
+.plot { margin-top:22px }
+.plot h2 { margin:0 }
+.label { display:inline-flex; gap:6px; align-items:center; font-size:14px }
+.dot { width:10px; height:10px; display:inline-block }
+.support { background:var(--good) }
+.mistake { background:var(--bad) }
+.blank { background:var(--gap) }
+.chart { margin:10px 0; display:grid; grid-template-columns:20px 1fr; gap:8px; align-items:center }
+.bar { display:flex; background:var(--track); height:13px }
+table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:15px }
+td,th { text-align:right; padding:7px 4px; border-bottom:1px solid var(--line) }
+th { font-weight:550 }
+th:first-child { text-align:left; width:45% }
+td:last-child,th:last-child { padding-right:0 }
+thead { color:var(--soft); font-size:14px }
+td.delta { font-weight:650 }
+.note { font-size:14px; margin-top:12px }
+footer { border-top:1px solid var(--line); margin-top:28px; padding-top:16px }
+@media(max-width:680px) {
+  body { font-size:15px }
+  header { padding:14px 0 }
+  h1 { margin-top:20px }
+  .sources { grid-template-columns:1fr }
+  .slot { padding:13px 0 }
+  .slot:first-child { padding-right:0 }
+  .slot + .slot { padding-left:0; border-top:1px solid var(--line); border-left:0 }
+  table,thead { font-size:14px }
+  td,th { padding:7px 1px }
+  th:first-child { width:43% }
+  .line { gap:3px 12px }
+}
+</style>
+</head>
+<body>
+<header><span>AgentHub Memory</span><small>离线工具　/　检索评测</small></header>
+<main>
+  <h1>证据检索对照</h1>
+  <p>用同一批合成问题，看看哪些答案找到了，哪些被漏掉，哪些问题本来就没有答案。</p>
+  <noscript>本页需要启用 JavaScript 才能在本机读取和核对报告。</noscript>
+  <div class="sources" id="sources"></div>
+  <p class="hint">只读取你选择的 UTF-8 JSON，每份最多 64 KiB。页面不联网，不保存报告。刷新即可清空。</p>
+  <details id="help" open>
+    <summary>如何生成一份报告</summary>
+    <p>在发行源码根目录执行下列命令。使用 Python 3.11 或更高版本和支持 FTS5 的 SQLite，默认在临时库运行词法检索、历史排序和证据筛选。</p>
+    <code class="command">python -B -I -X utf8 tests/evidence_suite.py --raw --json &gt; before.json</code>
+    <p>第二次开启证据筛选，再比较两份结果。Windows 请使用命令提示符或 PowerShell 7，避免重定向为 UTF-16。</p>
+    <code class="command">python -B -I -X utf8 tests/evidence_suite.py --json &gt; after.json</code>
+    <p>选择 A 或 B 可单独查看。两份报告都通过校验后可并排查看。这里只接受 1.5 系列的 230 问报告，每题最多返回 3 条，其他题集请分别评测。</p>
+    <p>要判断一项改动的效果，请固定其他选项和运行环境。语义依赖指纹涵盖 Python、NumPy、ONNX Runtime 和 tokenizers 的版本，无法说明硬件、系统或所有模型文件都相同。</p>
+  </details>
+  <p id="comparison" hidden role="status"></p>
+  <section id="results" hidden aria-label="评测结果">
+    <div class="filters">
+      <div class="switch" id="split" role="group" aria-label="题集">
+        <button type="button" aria-pressed="true" value="primary">主集 222 问</button>
+        <button type="button" aria-pressed="false" value="cross">跨语探针 8 问</button>
+      </div>
+      <div class="switch" id="lang" role="group" aria-label="提问语言">
+        <button type="button" aria-pressed="true" value="all">全部</button>
+        <button type="button" aria-pressed="false" value="zh">中文提问</button>
+        <button type="button" aria-pressed="false" value="en">英文提问</button>
+      </div>
+    </div>
+    <p id="scope" aria-live="polite"></p>
+    <div id="charts"></div>
+    <p class="note">每项按问题计数。同一问题可以同时命中正确笔记和干扰项。无答案时返回的候选可能只是辟谣材料，不能据此统计模型编造答案的次数。</p>
+  </section>
+</main>
+<footer>仅核对报告内部一致性。合成库权限检查无法替代真实宿主、云端和并发验证。</footer>
+<script>
+"use strict"
+// This page accepts the closed, aggregate-only protocol of tests/evidence_suite.py.
+const fixture = "17a4bfafedb50359e211f0d4e1eb11a1fbdc7341a4cefe127db7b2349687c199"
+const population = {
+  primary: {
+    all:[127,95], lang:{zh:[62,48], en:[65,47]},
+    kind:{condition:[24,0], corrected:[8,0], direct:[47,0], historical:[5,0],
+      rewrite:[30,0], status:[6,0], version:[7,0], missing:[0,23], retired:[0,8],
+      rumor:[0,12], scope:[0,12], subject:[0,13], tentative:[0,15],
+      unsupported:[0,7], wrong_version:[0,5]}
+  },
+  cross: {
+    all:[4,4], lang:{zh:[2,2], en:[2,2]},
+    kind:{direct:[2,0], rewrite:[2,0], missing:[0,2], retired:[0,1], tentative:[0,1]}
+  }
+}
+const controls = {access:"撤权前可见", expiry:"到期前可见", own:"本会话", project:"当前项目", removed:"移除前可见"}
+const kinds = {
+  direct:"直接提问", rewrite:"改写", condition:"条件判断", corrected:"纠正传言", version:"版本核对",
+  status:"状态查询", historical:"历史追溯", missing:"属性缺失", tentative:"方案未定", subject:"近名主体",
+  rumor:"传闻", scope:"范围错位", retired:"已撤回", unsupported:"无依据推断", wrong_version:"错误版本"
+}
+const exclusions = ["global_own","global_room","global_client","global_pending","global_other_acl",
+  "global_project","global_access","global_expiry","global_removed","project_sibling","project_own","project_revoke"]
+const configNames = {history_config:"历史参数", retrieval_config:"检索参数", evidence_config:"证据参数", lexicon:"词表"}
+const semanticKeys = ["encoder_profile","runtime"]
+const traps = ["draft","retired","rumor","scope","subject","version","era"]
+const common = ["n","empty","returned","multiple","trap_first","trap_any","trap_secondary"]
+const positive = [...common,"top1","top3","unsupported_first","other_first","correct_later",
+  "correct_with_secondary","correct_plus_trap","only_support","correct_no_trap"]
+const errors = {
+  format:"无法识别报告。请使用评测脚本生成的 UTF-8 JSON。",
+  size:"请选择一份非空报告，大小不超过 64 KiB。",
+  protocol:"报告结构或版本不受支持。请选择 1.5 系列的 230 问评测结果。",
+  fixture:"题集指纹或返回上限不同，无法比较。",
+  controls:"权限检查记录缺失、重复或相互矛盾。",
+  count:"分组、计数或排名不一致，请重新生成完整报告。"
+}
+function check(ok, code="count") {
+  if (!ok) throw new Error(code)
+}
+function fields(obj, names, code="count", partial=false) {
+  check(obj && typeof obj==="object" && !Array.isArray(obj), code)
+  const keys = Object.keys(obj)
+  check((partial || keys.length===names.length) && keys.every(k=>names.includes(k)), code)
+}
+const sum = numbers => numbers.reduce((a,b)=>a+b,0)
+function frequencies(obj, names, max) {
+  fields(obj, names, "count", true)
+  const counts = Object.values(obj)
+  check(counts.every(x=>Number.isSafeInteger(x) && x>0 && x<=max))
+  return sum(counts)
+}
+function checkGroup(row, n, hasAnswer) {
+  const metrics = hasAnswer ? positive : common
+  const extra = hasAnswer ? ["mrr3","trap_roles"] : ["trap_roles"]
+  fields(row, [...metrics,...extra])
+  check(row.n===n && metrics.every(k=>Number.isSafeInteger(row[k]) && row[k]>=0 && row[k]<=n))
+  check(row.empty+row.returned===n && row.multiple<=row.returned)
+  check(row.trap_secondary<=row.multiple && row.trap_any<=row.returned)
+  check(Math.max(row.trap_first,row.trap_secondary)<=row.trap_any && row.trap_any<=row.trap_first+row.trap_secondary)
+  const roles = frequencies(row.trap_roles, traps, row.trap_any)
+  check(roles>=row.trap_any && roles<=row.trap_first+2*row.trap_secondary)
+  if (!hasAnswer) return
+  check(row.top1+row.unsupported_first===row.returned)
+  check(row.trap_first+row.other_first===row.unsupported_first)
+  check(row.top1+row.correct_later===row.top3 && row.top3<=row.returned)
+  check(row.only_support+row.correct_with_secondary===row.top1)
+  check(row.correct_with_secondary+row.correct_later<=row.multiple && row.only_support<=row.returned-row.multiple)
+  check(row.correct_no_trap+row.correct_plus_trap===row.top1)
+  check(row.correct_plus_trap<=Math.min(row.correct_with_secondary,row.trap_secondary))
+  check(row.trap_any-row.correct_plus_trap<=row.unsupported_first)
+  if (!n) return check(row.mrr3===null)
+  // Six times the reciprocal rank is 6, 3 or 2. Recover the rank-two count
+  // from the five-decimal average before checking partition totals.
+  check(Number.isFinite(row.mrr3) && row.mrr3>=0 && row.mrr3<=1)
+  const units = rankUnits(row)
+  const second = units-6*row.top1-2*row.correct_later
+  check(second>=0 && second<=row.correct_later && Number(row.mrr3.toFixed(5))===row.mrr3)
+  check(Math.abs(units/(6*n)-row.mrr3)<=0.0000050001)
+}
+const rankUnits = row => Math.round(6*row.n*row.mrr3)
+function checkStats(stats, [p,n], grounded) {
+  fields(stats, ["positive","negative","median_ms","evidence_status"])
+  checkGroup(stats.positive,p,true)
+  checkGroup(stats.negative,n,false)
+  check(Number.isFinite(stats.median_ms) && stats.median_ms>=0)
+  const names = grounded ? ["candidate","empty","insufficient","conflict","changed"] : ["not_reported"]
+  check(frequencies(stats.evidence_status,names,p+n)===p+n)
+  if (grounded) check((stats.evidence_status.candidate??0)===stats.positive.returned+stats.negative.returned)
+}
+function checkPartition(total, rows) {
+  const verify = get => check(get(total)===sum(rows.map(get)))
+  for (const [group,keys] of [["positive",positive],["negative",common]]) {
+    for (const key of keys) verify(r=>r[group][key])
+    for (const role of traps) verify(r=>r[group].trap_roles[role]??0)
+  }
+  verify(r=>rankUnits(r.positive))
+  const statuses = new Set(rows.concat(total).flatMap(r=>Object.keys(r.evidence_status)))
+  for (const key of statuses) verify(r=>r.evidence_status[key]??0)
+}
+function validate(source) {
+  const r = JSON.parse(source)
+  fields(r,["version","fixture_sha256","config_sha256","history","semantic","grounded","limit","summary","visibility"],"protocol")
+  check(typeof r.version==="string" && /^1\.5\.(0|[1-9][0-9]{0,2})$/.test(r.version),"protocol")
+  check(r.fixture_sha256===fixture && r.limit===3,"fixture")
+  check([r.history,r.semantic,r.grounded].every(x=>typeof x==="boolean"),"protocol")
+  fields(r.config_sha256,[...Object.keys(configNames),...semanticKeys],"protocol",true)
+  const enabled = {history_config:r.history,retrieval_config:r.semantic,evidence_config:r.grounded,
+    lexicon:true,encoder_profile:r.semantic,runtime:r.semantic}
+  for (const [key,digest] of Object.entries(r.config_sha256)) {
+    check(enabled[key] && typeof digest==="string" && /^[a-f0-9]{64}$/.test(digest),"protocol")
+  }
+  check(Boolean(r.config_sha256.runtime)===Boolean(r.config_sha256.encoder_profile),"protocol")
+  const v = r.visibility
+  fields(v,["all_controls","found_before","exclusions"],"controls")
+  fields(v.found_before,Object.keys(controls),"controls")
+  const checks = Object.values(v.found_before)
+  check(checks.every(x=>typeof x==="boolean") && v.all_controls===checks.every(Boolean),"controls")
+  check(Array.isArray(v.exclusions) && v.exclusions.length===exclusions.length && exclusions.every(k=>v.exclusions.includes(k)),"controls")
+  fields(r.summary,Object.keys(population))
+  for (const [split,expected] of Object.entries(population)) {
+    const data = r.summary[split]
+    fields(data,["all","lang","kind"])
+    checkStats(data.all,expected.all,r.grounded)
+    for (const axis of ["lang","kind"]) {
+      fields(data[axis],Object.keys(expected[axis]))
+      for (const [key,counts] of Object.entries(expected[axis])) checkStats(data[axis][key],counts,r.grounded)
+      checkPartition(data.all,Object.values(data[axis]))
+    }
+  }
+  // The accepted alphabet for keys and string values contains no colon.
+  // A second occurrence of any key would otherwise vanish in JSON.parse.
+  check(source.split(":").length===JSON.stringify(r).split(":").length,"protocol")
+  return r
+}
+
+const byId = id => document.getElementById(id)
+// Selection is explicit. Never navigate to files dropped on the page.
+for (const event of ["drop","dragover"]) document.addEventListener(event,e=>e.preventDefault())
+function node(tag, label="", style="") {
+  const el = document.createElement(tag)
+  el.textContent = label
+  el.className = style
+  return el
+}
+function slot(name) {
+  const box = node("section","","slot")
+  const tools = node("div","","tools")
+  const input = node("input")
+  input.type = "file"
+  input.accept = ".json,application/json"
+  input.hidden = true
+  input.autocomplete = "off"
+  const open = node("button","选择报告",name==="A"?"primary":"")
+  const clear = node("button","清空","clear")
+  for (const button of [open,clear]) {
+    button.type = "button"
+    button.setAttribute("aria-label",button.textContent+" "+name)
+  }
+  const status = node("p","尚未选择","state")
+  status.setAttribute("role","status")
+  const settings = node("p","","settings")
+  clear.hidden = true
+  tools.append(node("strong","报告 "+name),input,open,clear)
+  box.append(tools,status,settings)
+  byId("sources").append(box)
+  const entry = {name,report:null}
+  let generation = 0
+  function reset(message) {
+    generation++
+    entry.report = null
+    status.textContent = message
+    status.className = "state"
+    settings.textContent = ""
+    clear.hidden = true
+    render()
+  }
+  open.addEventListener("click",()=>input.click())
+  clear.addEventListener("click",()=>{
+    reset("尚未选择")
+    open.focus()
+  })
+  input.addEventListener("change",async()=>{
+    const file = input.files[0]
+    input.value = ""
+    if (!file) return
+    reset("正在核对报告…")
+    const current = generation
+    try {
+      check(file.size>0 && file.size<=65536,"size")
+      const bytes = await file.arrayBuffer()
+      if (current!==generation) return
+      const report = validate(new TextDecoder("utf-8",{fatal:true}).decode(bytes))
+      const v = report.visibility
+      const missed = Object.keys(controls).filter(k=>!v.found_before[k])
+      status.className = "state "+(v.all_controls?"ok":"warn")
+      status.textContent = "权限正控 "+(5-missed.length)+"/5　排除检查 12/12"
+      const options = [report.semantic?"混合检索":"词法检索",report.history?"历史排序":"无历史排序",
+        report.grounded?"证据筛选":"无证据筛选"]
+      const custom = Object.keys(configNames).filter(k=>report.config_sha256[k])
+      if (custom.length) options.push("指定"+custom.map(k=>configNames[k]).join("、"))
+      if (report.semantic && !report.config_sha256.runtime) options.push("未记录依赖指纹")
+      settings.textContent = "v"+report.version+" · "+options.join(" · ")
+      if (missed.length) {
+        status.append(node("div","正控缺失（"+missed.map(k=>controls[k]).join("、")+"），本次不参与评测。"))
+      } else {
+        entry.report = report
+        byId("help").open = false
+      }
+    } catch (error) {
+      if (current!==generation) return
+      status.className = "state warn"
+      status.textContent = Object.hasOwn(errors,error.message) ? errors[error.message] : errors.format
+    }
+    clear.hidden = false
+    render()
+  })
+  return entry
+}
+
+const slots = [slot("A"),slot("B")]
+const view = {split:"primary",lang:"all"}
+for (const key of Object.keys(view)) {
+  const buttons = byId(key).querySelectorAll("button")
+  for (const button of buttons) button.addEventListener("click",()=>{
+    view[key] = button.value
+    for (const item of buttons) item.setAttribute("aria-pressed",String(button===item))
+    render()
+  })
+}
+function compareSettings(a,b) {
+  const changes = []
+  for (const [k,label] of [["semantic","检索模式"],["history","历史排序"],["grounded","证据筛选"]]) {
+    if (a[k]!==b[k]) changes.push(label)
+  }
+  for (const [k,label] of Object.entries(configNames)) {
+    if (a.config_sha256[k]!==b.config_sha256[k]) changes.push(label+"摘要")
+  }
+  const description = changes.length ? "两份报告的"+changes.join("、")+"不同。" : "两份报告所列开关和配置文件摘要一致。"
+  let environment = ""
+  if (a.semantic && b.semantic) {
+    if (!a.config_sha256.runtime || !b.config_sha256.runtime) {
+      environment = "缺少语义依赖指纹，无法判断编码器或运行时是否相同。"
+    } else {
+      const match = key=>a.config_sha256[key]===b.config_sha256[key] ? "一致" : "不同"
+      environment = "编码器指纹"+match("encoder_profile")+"，语义依赖指纹"+match("runtime")+"。"
+    }
+  }
+  const comparison = a.version===b.version ?
+    "差值为 B 减 A，按问题数计算，仅反映这批样本。" : "软件版本不同，仅并列展示，不计算差值。"
+  return description+environment+comparison
+}
+const plots = {
+  positive: {
+    title:"有答案", segments:[
+      ["top1","首位正确","support"],
+      ["unsupported_first","首位不支持答案","mistake"],
+      ["empty","空返回","blank"]
+    ],
+    extra:[
+      ["top3","前三位含正确笔记"],
+      ["correct_plus_trap","首位正确但夹带干扰"],
+      ["correct_no_trap","首位正确且无已标干扰"]
+    ],
+    note:"首位不支持答案时，正确笔记仍可能排在第二或第三。空返回表示这次没找出可用候选。"
+  },
+  negative: {
+    title:"无答案", segments:[
+      ["empty","按预期空返回","support"],
+      ["returned","仍返回候选","mistake"]
+    ],
+    extra:[
+      ["trap_first","首位是已标干扰"],
+      ["trap_any","任一位含已标干扰"]
+    ],
+    note:"“仍返回候选”统计至少有一条结果的问题。干扰项按题库预先标注的关系识别。"
+  }
+}
+function draw(group, reports, showDelta) {
+  const plot = plots[group]
+  const block = node("section","","plot")
+  const n = reports[0].stats[group].n
+  const legend = node("div","","line")
+  legend.append(node("h2",plot.title+" · "+n+" 问"))
+  for (const [,text,color] of plot.segments) {
+    const label = node("span",text,"label")
+    label.prepend(node("span","","dot "+color))
+    legend.append(label)
+  }
+  block.append(legend)
+  for (const {name,stats} of reports) {
+    const chart = node("div","","chart")
+    chart.setAttribute("aria-hidden","true")
+    const bar = node("div","","bar")
+    for (const [key,,color] of plot.segments) {
+      const segment = node("span","",color)
+      segment.style.width = (100*stats[group][key]/n)+"%"
+      bar.append(segment)
+    }
+    chart.append(node("strong",name),bar)
+    block.append(chart)
+  }
+  const rows = [...plot.segments,...plot.extra].map(([key,title])=>
+    [title,reports.map(r=>r.stats[group][key])])
+  block.append(countTable(plot.title+"问题计数",rows,reports,showDelta),node("p",plot.note,"note"))
+  // Language and kind are separate marginals. No intersection is recorded.
+  if (view.lang==="all") {
+    const detail = node("details")
+    const metric = group==="positive" ? "empty" : "returned"
+    const caption = group==="positive" ? "按题型查看空返回" : "按题型查看仍有返回"
+    const data = reports.map(r=>r.report.summary[view.split].kind)
+    const breakdown = []
+    for (const [kind,label] of Object.entries(kinds)) {
+      const total = data[0][kind]?.[group].n
+      if (total) breakdown.push([label+" · "+total+" 问",data.map(d=>d[kind][group][metric])])
+    }
+    detail.append(node("summary",caption),countTable(caption,breakdown,reports,showDelta))
+    block.append(detail)
+  }
+  return block
+}
+function countTable(title,rows,reports,showDelta) {
+  const table = node("table")
+  table.setAttribute("aria-label",title)
+  const header = table.createTHead().insertRow()
+  const columns = ["按问题计数",...reports.map(r=>r.name)]
+  if (showDelta) columns.push("B − A")
+  for (const title of columns) {
+    const th = node("th",title)
+    th.scope = "col"
+    header.append(th)
+  }
+  const body = table.createTBody()
+  for (const [label,counts] of rows) {
+    const row = body.insertRow()
+    const th = node("th",label)
+    th.scope = "row"
+    row.append(th)
+    for (const value of counts) row.append(node("td",String(value)))
+    if (showDelta) {
+      const delta = counts[1]-counts[0]
+      row.append(node("td",(delta>0?"+":"")+delta,"delta"))
+    }
+  }
+  return table
+}
+function render() {
+  const reports = slots.filter(s=>s.report).map(({name,report})=>{
+    const split = report.summary[view.split]
+    return {name,report,stats:view.lang==="all" ? split.all : split.lang[view.lang]}
+  })
+  const pair = reports.length===2
+  const message = byId("comparison")
+  message.hidden = !pair
+  message.textContent = pair ? compareSettings(reports[0].report,reports[1].report) : ""
+  byId("results").hidden = !reports.length
+  byId("charts").replaceChildren()
+  byId("scope").textContent = ""
+  if (!reports.length) return
+  const scope = view.split==="cross" ? "跨语探针只涉及两个场景，请勿据此推断整体跨语言表现。" : "主集不含跨语探针。"
+  const stats = reports[0].stats
+  const count = stats.positive.n+stats.negative.n
+  const current = pair ? "" : "仅报告 "+reports[0].name+"。"
+  const axis = view.lang==="all" ? "" : "切回全部可查看题型分布。"
+  byId("scope").textContent = current+scope+"当前显示 "+count+" 问，每题最多返回 3 条。"+axis
+  const showDelta = pair && reports[0].report.version===reports[1].report.version
+  for (const group of Object.keys(plots)) byId("charts").append(draw(group,reports,showDelta))
+}
+</script>
+</body>
+</html>

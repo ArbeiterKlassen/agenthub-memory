@@ -10,30 +10,9 @@ from pathlib import Path
 
 from . import evolution, policy
 from .pool import clean, connect
-from .review import conflict_key, normalized
-
-# A question that asks for a particular kind of value needs that type of evidence.
-# These intentionally broad linguistic hints do not assert entailment.
-NUMERAL = r"(?:\d+(?:\.\d+)?|[一二三四五六七八九十百千万两半]+)"
-NUMBER = (
-    r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\b|"
-    + NUMERAL
-    + r"[次个分秒天时年月周米克页遍名人轮期份票小时度本]"
-)
-UNIT = re.compile(r"(?:多少|几)(毫秒|分钟|小时|千克|毫升|公里|厘米|[本页米克升元件岁])")
-QUANTITY = r"多少|几[个次遍种份天号点轮年月时分钟页名人米块克升]|多[大重高远热长久]|上限|下限|\b(?:how (?:many|much|long|far|often)|number of|maximum|minimum|cost|price|size)\b"
-TIME = r"几点|日期|星期几|哪天|截止时间|\b(?:what time|which day|deadline|what date)\b"
-WHEN = r"\d|[一二三四五六七八九十午晨晚]|周[日天]|星期|早上|夜间|黎明|中午|[ap]m\b|\b(?:mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|urday)?\b"
-ALTERNATIVE = re.compile(
-    r"([\u3400-\u9fff]{2})还是([\u3400-\u9fff]{2})|\b(\w+)\s+or\s+(\w+)\b"
-)
-FOCUS = re.compile(
-    r"(?:哪(?:一种|一|些|种|个|几种|几个|项|类|位|套|款|家)|多大)([\u3400-\u9fff]{2,})|"
-    r"\b(?:which|what)\s+([a-z][a-z-]+)\b"
-)
-STOP = frozenset(
-    "is are was were do did does can should will would the a kind type about".split()
-)
+from .review import conflict_key, conflict_value
+from .sufficiency import rejection
+from .visibility import refresh
 
 
 @dataclass(frozen=True)
@@ -41,10 +20,29 @@ class EvidencePolicy:
     required: tuple[str, ...] = ()
     typed: bool = True
     focus: bool = True
+    assertions: bool = True
+    identifiers: bool = True
+    minimum_confidence: float = 0.0
+    explain: bool = False
+    scorer: object | None = None
 
     def __post_init__(self):
-        if type(self.typed) is not bool or type(self.focus) is not bool:
-            raise ValueError("typed and focus must be boolean")
+        if not all(
+            type(v) is bool
+            for v in (
+                self.typed,
+                self.focus,
+                self.assertions,
+                self.identifiers,
+                self.explain,
+            )
+        ):
+            raise ValueError("evidence switches must be boolean")
+        if (
+            type(self.minimum_confidence) not in (int, float)
+            or not 0 <= self.minimum_confidence <= 1
+        ):
+            raise ValueError("minimum_confidence must be in 0..1")
         if not isinstance(self.required, tuple) or len(self.required) > 16:
             raise ValueError("expected at most 16 required phrases")
         for phrase in self.required:
@@ -57,61 +55,64 @@ class EvidencePolicy:
         with path.open("rb") as stream:
             doc = tomllib.load(stream)
         data = doc.get("evidence")
-        if (
-            set(doc) != {"evidence"}
-            or not isinstance(data, dict)
-            or set(data) - {"required", "typed", "focus"}
-        ):
-            raise ValueError("expected [evidence] with required, typed or focus")
+        if not isinstance(data, dict) or set(doc) - {"evidence", "pair"}:
+            raise ValueError("expected [evidence] and optional [pair]")
+        # All malformed configuration values use ValueError at the CLI boundary.
         if not isinstance(data.get("required", []), list):
-            raise ValueError("required must be an array")
-        return cls(
-            tuple(data.get("required", [])),
-            data.get("typed", True),
-            data.get("focus", True),
-        )
+            raise ValueError("required must be an array")  # noqa: TRY004
+        if "scorer" in data:
+            raise ValueError("use [pair] for local scores")
+        data["required"] = tuple(data.get("required", []))
+        try:
+            policy = cls(**data)
+        except TypeError as exc:
+            raise ValueError("unknown evidence option") from exc
+        if "pair" not in doc:
+            return policy
+        from dataclasses import replace
+
+        from .pairwise import PairScorer
+
+        if not isinstance(doc["pair"], dict):
+            raise ValueError("expected one [pair] table")  # noqa: TRY004
+        try:
+            scorer = PairScorer(path.absolute().parent, **doc["pair"])
+        except TypeError as exc:
+            raise ValueError("incomplete or unknown pair option") from exc
+        return replace(policy, scorer=scorer)
 
 
 def supported(query, text, settings):
-    q, fact = normalized(query), normalized(text)
-    if any(normalized(t) not in fact for t in settings.required):
+    return rejection(query, text, settings) is None
+
+
+def _prefix_filter(keys):
+    """Prune only rows whose raw key prefix cannot normalize to any target.
+
+    Compare plain Han / ASCII runs. One stable lookahead excludes a combining
+    mark at the boundary. All other text, including fullwidth or decomposed
+    spellings, falls through to the exact Python key comparison.
+    """
+    prefixes = [re.match(r"[a-z0-9一-鿿]*", key)[0] for key in keys]
+    width = min(map(len, prefixes))
+    if not width:
+        return "1", ()
+    heads = sorted({p[:width] for p in prefixes})
+    placeholders = ",".join("?" for _ in heads)
+    pattern = "[A-Za-z0-9一-鿿]" * width + "[A-Za-z0-9一-鿿 :=：＝]*"
+    clause = f"(n.text NOT GLOB ? OR lower(substr(n.text,1,?)) IN ({placeholders}))"
+    return clause, (pattern, width, *heads)
+
+
+def _conflict(pool, result):
+    """Check all visible same-key notes, including unindexed and older rows."""
+    keys = {
+        key for row in result["untrusted_data"] if (key := conflict_key(row["text"]))
+    }
+    if not keys:
         return False
-    if q in fact:
-        return True
-    if settings.typed:
-        if re.search(TIME, q) and not re.search(WHEN, fact):
-            return False
-        if re.search(QUANTITY, q) and not re.search(NUMBER, fact):
-            return False
-        for unit in UNIT.findall(q):
-            if not re.search(NUMERAL + r"\s*" + unit, fact):
-                return False
-        for match in ALTERNATIVE.finditer(q):
-            if not any(term in fact for term in match.groups() if term):
-                return False
-    if settings.focus:
-        for match in FOCUS.finditer(q):
-            han, latin = match.groups()
-            if latin and latin not in STOP and latin not in fact:
-                return False
-            if han == "单位" and re.search("秒|米|克|升|赫兹|瓦|单位", fact):
-                continue
-            if han and han.split("的")[0][:2] not in fact:
-                return False
-    return True
-
-
-def value(text):
-    return normalized(re.split(r"[:：=]", normalized(text), maxsplit=1)[-1])
-
-
-def inspect_candidates(pool, result):
-    """Check selected IDs and equal keys against all visible notes, including beyond top-k."""
-    rows = result["untrusted_data"]
-    keys = {key for row in rows if (key := conflict_key(row["text"]))}
-    wanted = {(row["id"], row["state"] == "private"): row["text"] for row in rows}
-    values = {k: set() for k in keys}
-    live = set()
+    condition, filters = _prefix_filter(keys)
+    seen = {}
     for scope in ("shared", "private") if result["private_bound"] else ("shared",):
         path = pool.path(scope)
         if not path.exists():
@@ -119,47 +120,121 @@ def inspect_candidates(pool, result):
         with connect(path) as db:
             db.execute("BEGIN")
             where, params = pool._client_filter(db, scope)
-            # Do not scan unrelated text when there is no structured field to compare.
-            ids = [row["id"] for row in rows]
-            marks = ",".join("?" for _ in ids)
-            condition = f"n.id IN ({marks})"
-            if keys:
-                condition += " OR n.text GLOB '*[:：=＝]*'"
+            # A sequential pass avoids a lookup by random fingerprint per row.
             for row in db.execute(
-                f"""SELECT n.id,n.text FROM notes n WHERE ({where})
-                    AND (expires IS NULL OR expires>?) AND ({condition})""",
-                (*params, int(time.time()), *ids),
+                f"""SELECT n.text FROM notes n NOT INDEXED
+                    WHERE ({where}) AND (expires IS NULL OR expires>?) AND {condition}""",
+                (*params, int(time.time()), *filters),
             ):
-                pair = row["id"], scope == "private"
-                if wanted.get(pair) == row["text"]:
-                    live.add(pair)
                 key = conflict_key(row["text"])
-                if key in values and len(values[key]) < 2:
-                    values[key].add(value(row["text"]))
-    if pool.project_scope:
-        pool.check()
-    if live != set(wanted):
-        return "changed"
-    if any(len(v) > 1 for v in values.values()):
-        return "conflict"
-    return "candidate"
+                if key in keys:
+                    item = conflict_value(row["text"])
+                    if seen.setdefault(key, item) != item:
+                        return True
+    return False
 
 
-def select(pool, recall, query, limit=5, *, shared_only=False, settings=None, matcher=None):
-    pool.require_local()
-    if type(limit) is not int or not 1 <= limit <= 10:
-        raise ValueError("limit must be 1..10")
-    settings = settings or EvidencePolicy()
-    result = recall(query, limit, shared_only=shared_only)
+def inspect_candidates(pool, result):
+    """Revalidate scope and text independently of the search index."""
+    conflict = _conflict(pool, result)
     rows = result["untrusted_data"]
-    status = inspect_candidates(pool, result) if rows else "empty"
-    selected = []
-    if status == "candidate":
-        check = matcher or supported
-        selected = [r for r in rows if check(query, r["text"], settings)]
-        if not selected:
-            status = "insufficient"
-    return {**result, "untrusted_data": selected, "evidence_status": status}
+    current = refresh(pool, rows, shared_only=not result["private_bound"])
+    if len(current) != len(rows):
+        return "changed"
+    return "conflict" if conflict else "candidate"
+
+
+def _binding(pool):
+    return pool.client, pool.shared, pool.private, pool.project_scope
+
+
+def _result(settings, private, status, rows=(), reasons=()):
+    result = {
+        "private_bound": private,
+        "untrusted_data": list(rows),
+        "evidence_status": status,
+    }
+    if settings.explain:
+        result["evidence_reasons"] = sorted(set(reasons)) or [status]
+    return result
+
+
+def _rank(scorer, query, candidates, reasons):
+    if not candidates or scorer is None:
+        return candidates
+    scores = scorer.score(query, [row["text"] for row in candidates])
+    order = scorer.policy.order(scores, len(candidates))
+    if len(order) < len(candidates):
+        reasons.add("weak_pair")
+    return [candidates[i] for i in order]
+
+
+def select(
+    pool, recall, query, limit=5, *, shared_only=False, settings=None, matcher=None
+):
+    """Filter candidates, optionally rescore them, then re-check authority and content."""
+    pool.require_local()
+    if type(limit) is not int or not 1 <= limit <= 10 or type(shared_only) is not bool:
+        raise ValueError("expected limit 1..10 and boolean shared_only")
+    query = clean(query, 160)
+    settings = settings or EvidencePolicy()
+    binding = _binding(pool)
+    private = bool(pool.private and not shared_only)
+    budget = max(limit, settings.scorer.policy.candidates) if settings.scorer else limit
+    result = recall(query, budget, shared_only=shared_only)
+    rows = result["untrusted_data"]
+    if result["private_bound"] is not private or _binding(pool) != binding:
+        raise ValueError("evidence binding changed")
+    if not rows:
+        return _result(settings, private, "empty")
+    if len(rows) > budget or len({(r["state"], r["id"]) for r in rows}) != len(rows):
+        raise ValueError("invalid candidate set")
+
+    # Never pass a caller-supplied row to a local model. Reload the exact visible
+    # ID, scope and text and keep the confidence field out of public results.
+    original = refresh(pool, rows, shared_only=shared_only, include_confidence=True)
+    if len(original) != len(rows):
+        return _result(settings, private, "changed")
+    reasons, selected = set(), []
+    for row in original:
+        if not settings.minimum_confidence <= row["confidence"] <= 1:
+            reasons.add("low_confidence")
+            continue
+        issue = rejection(query, row["text"], settings)
+        if matcher and not matcher(query, row["text"], settings):
+            reasons.add(issue or "unsupported")
+        elif issue and not (matcher and issue == "missing_focus"):
+            # A local lexicon may supply aliases for focus words only.
+            reasons.add(issue)
+        else:
+            selected.append(row)
+    if settings.scorer:
+        selected = selected[: settings.scorer.policy.candidates]
+        # A matcher (or a concurrent owner) may revoke a note while evaluating
+        # it. Check again before handing a batch to the local scoring backend.
+        if _binding(pool) != binding:
+            raise ValueError("evidence binding changed")
+        if (
+            selected
+            and refresh(
+                pool, selected, shared_only=shared_only, include_confidence=True
+            )
+            != selected
+        ):
+            return _result(settings, private, "changed")
+    selected = _rank(settings.scorer, query, selected, reasons)[:limit]
+    if _binding(pool) != binding:
+        raise ValueError("evidence binding changed")
+    conflict = _conflict(pool, result)
+    current = refresh(pool, original, shared_only=shared_only, include_confidence=True)
+    if current != original or _binding(pool) != binding:
+        return _result(settings, private, "changed")
+    if conflict:
+        return _result(settings, private, "conflict")
+    status = "candidate" if selected else "insufficient"
+    for row in selected:
+        row.pop("confidence")
+    return _result(settings, private, status, selected, reasons)
 
 
 def adjudicate(pool, keep, keep_token, retire, retire_token):
@@ -180,7 +255,7 @@ def adjudicate(pool, keep, keep_token, retire, retire_token):
         if (
             not key
             or key != conflict_key(b["text"])
-            or value(a["text"]) == value(b["text"])
+            or conflict_value(a["text"]) == conflict_value(b["text"])
         ):
             raise ValueError("not a same-key conflict")
         if set(evolution._visible(pool, db, a)) != set(evolution._visible(pool, db, b)):

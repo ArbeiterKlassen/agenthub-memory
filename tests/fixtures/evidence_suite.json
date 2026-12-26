@@ -1,0 +1,3908 @@
+{
+  "seed": "C-winter-1",
+  "limit": 3,
+  "notes": {
+    "z_mosaic.a": {
+      "text": "镶图试验穗谷区，正射底图以像元中心为坐标锚点。验收样块相对中心的偏移记录无需平移。",
+      "age_seconds": 43804800
+    },
+    "z_mosaic.b": {
+      "text": "穗谷区底图用左上角做锚点的说法仅见于论坛转述，现场组没有采信。",
+      "age_seconds": 3974431
+    },
+    "z_mosaic.c": {
+      "text": "镶图试验鹿台区交付的不是正射底图。当地的索引格网以左上角定位。",
+      "age_seconds": 13219262
+    },
+    "z_mosaic.d": {
+      "text": "镶图试验的补采记录只列航带编号和云量。穗谷区补采航高留空。",
+      "age_seconds": 7171293
+    },
+    "z_mosaic.e": {
+      "text": "穗谷区有人猜测补采飞了三百米，飞行记录没有佐证。",
+      "age_seconds": 1814524
+    },
+    "z_mosaic.f": {
+      "text": "鹿台区已核准的补采航高为二百八十米。",
+      "age_seconds": 777755
+    },
+    "z_hold.a": {
+      "text": "车间的温漂复测，冷启动后先静置七分钟再采第一包。热机复测没有等待步骤。",
+      "age_seconds": 26611386
+    },
+    "z_hold.b": {
+      "text": "车间采集台固件保护计时器为九十秒。这个数字限制单包读取耗时。",
+      "age_seconds": 1641817
+    },
+    "z_hold.c": {
+      "text": "已作废的车间操作卡曾要求冷启动静置十二分钟。旧卡仅供追查。",
+      "age_seconds": 40262648
+    },
+    "z_hold.d": {
+      "text": "压力复测规定泵组稳定两分钟后才开表。",
+      "age_seconds": 14861079
+    },
+    "z_hold.e": {
+      "text": "车间校准会上提议今后改用独立温箱。到会人员没有表决，也没有指定采购型号。",
+      "age_seconds": 5616310
+    },
+    "z_eval.a": {
+      "text": "砾石检索赛总榜统计每个问题的倒数排名，再对问题取算术平均。首条正例决定该问题的分数。",
+      "age_seconds": 29981141
+    },
+    "z_eval.b": {
+      "text": "砾石检索赛公布的消融附表汇报前十命中率，附表不影响总榜。",
+      "age_seconds": 3715572
+    },
+    "z_eval.c": {
+      "text": "砾石群里流传的榜首成绩零点九三没有来自主办方的证明。",
+      "age_seconds": 1901203
+    },
+    "z_eval.d": {
+      "text": "砾石检索赛复核后，主办方只确认了有效问题数，共一千六百道。正式排名留待申诉结束再发。",
+      "age_seconds": 4579634
+    },
+    "z_eval.e": {
+      "text": "砾石赛题最初征集了两千道，含后来判重和撤下的条目。",
+      "age_seconds": 50285265
+    },
+    "z_eval.f": {
+      "text": "砾石附表按语言拆分，中文前十命中率为百分之八十一。",
+      "age_seconds": 1382896
+    },
+    "z_archive.a": {
+      "text": "雨痕 v2.7 的 Linux 导出器采用 LF 换行，Windows 导出器采用 CRLF。",
+      "age_seconds": 36461327
+    },
+    "z_archive.b": {
+      "text": "雨痕 v2.8 桌面导出器已合并两套实现，所有平台都写 LF。",
+      "age_seconds": 5443758
+    },
+    "z_archive.c": {
+      "text": "雨痕 v2.9 的评审草案建议允许用户选行尾类型。定稿和交付日期还没有公布。",
+      "age_seconds": 1728589
+    },
+    "z_archive.d": {
+      "text": "雨痕桌面版导入模块从 v2.6 起同时接受 LF 和 CRLF。",
+      "age_seconds": 15379820
+    },
+    "z_archive.e": {
+      "text": "雨痕 v2.8 的压缩归档只收录选中条目，不带回收站。",
+      "age_seconds": 5098251
+    },
+    "z_archive.f": {
+      "text": "雨迹 v2.8 备份所有分组，也包括回收站。这是另一套工具。",
+      "age_seconds": 2419882
+    },
+    "z_ferry.a": {
+      "text": "西泠渡本周恢复通行。携自行车的乘客只走下层踏板，儿童推车经上层连廊。",
+      "age_seconds": 16675913
+    },
+    "z_ferry.b": {
+      "text": "周末划艇课把集合点移到西泠渡售票亭后面的大树下。",
+      "age_seconds": 691944
+    },
+    "z_ferry.c": {
+      "text": "旧版西泠渡接驳办法已经废止。曾有一班免费短驳车在七点半发车，此后未再安排。",
+      "age_seconds": 17453575
+    },
+    "z_ferry.d": {
+      "text": "北堤渡的免费短驳车每天六点四十分发第一班。",
+      "age_seconds": 260006
+    },
+    "z_ferry.e": {
+      "text": "西泠渡的单车票含一车一人，折叠车装袋后按随身行李处理。",
+      "age_seconds": 14170437
+    },
+    "z_editor.a": {
+      "text": "杏林手册的技术术语第一次出现时保留全称，之后可用缩写。图内的缩写在各自图注解释。",
+      "age_seconds": 30154468
+    },
+    "z_editor.b": {
+      "text": "第二轮编辑意见提出把杏林手册的缩写全放进索引，出版组尚未接受此提案。",
+      "age_seconds": 432899
+    },
+    "z_editor.c": {
+      "text": "杏林手册的文献序号按首次引用顺序排列。同一文献再次出现沿用原编号。",
+      "age_seconds": 13824930
+    },
+    "z_editor.d": {
+      "text": "杏林手册曾要求注释用脚注，现已取消这一要求。是否改为尾注尚未决定。",
+      "age_seconds": 30240961
+    },
+    "z_editor.e": {
+      "text": "新到的荔枝指南要求读者注释一律用尾注，文献表按作者姓氏排序。",
+      "age_seconds": 2765792
+    },
+    "z_baker.a": {
+      "text": "客户青陶订了柠檬馅点心，箱签要写“避光”。同一天的青藤订单是榛子馅，标签无特殊要求。",
+      "age_seconds": 11233023
+    },
+    "z_baker.b": {
+      "text": "青陶追加单延续原口味，改用四枚一盒的礼盒。",
+      "age_seconds": 5789854
+    },
+    "z_baker.c": {
+      "text": "青藤已经签收，收货点是南楼茶水间。",
+      "age_seconds": 1815485
+    },
+    "z_baker.d": {
+      "text": "有人说青陶也会送到南楼，但对方未确认地址。",
+      "age_seconds": 1124316
+    },
+    "z_baker.e": {
+      "text": "青桃订的是杏仁酥，每盒六枚。青桃和青陶是两个不同的店铺。",
+      "age_seconds": 2852347
+    },
+    "z_replay.a": {
+      "text": "桌面播放器鹭羽在双声道预览时把旁白放在左边，环境音放在右边。",
+      "age_seconds": 31450778
+    },
+    "z_replay.b": {
+      "text": "鹭羽的课堂演示方案建议把声道反过来，导演已驳回，未进入交付版。",
+      "age_seconds": 1642809
+    },
+    "z_replay.c": {
+      "text": "鹭羽导出单声道文件时把两个输入等权混合，预览音量不参与计算。",
+      "age_seconds": 16849240
+    },
+    "z_replay.d": {
+      "text": "鹭羽剪辑组给旧版背景声加过六分贝，该批音轨已经整批撤回。",
+      "age_seconds": 7086071
+    },
+    "z_replay.e": {
+      "text": "鹭羽字幕导出按毫秒取整。",
+      "age_seconds": 5012502
+    },
+    "z_graph.a": {
+      "text": "鹅卵图实验在拓扑不变的前提下只打乱边权，节点坐标从不参与置换。",
+      "age_seconds": 52100533
+    },
+    "z_graph.b": {
+      "text": "鹅卵图实验的对照支线允许置换节点特征。该动作不会重排节点的空间坐标。",
+      "age_seconds": 5617364
+    },
+    "z_graph.c": {
+      "text": "鹅卵图审计剔除了六个自环，保留了所有平行边。",
+      "age_seconds": 7950195
+    },
+    "z_graph.d": {
+      "text": "研讨群有人据此估计原图只有六条边。没有人拿到原始边清单。",
+      "age_seconds": 433426
+    },
+    "z_graph.e": {
+      "text": "溪石图是一份另行采购的基准数据，提供一万条无向边。",
+      "age_seconds": 1297457
+    },
+    "z_graph.f": {
+      "text": "鹅卵图实验只公开了最终检查点。中途检查点的保留周期没有形成规定。",
+      "age_seconds": 17627088
+    },
+    "z_timetable.a": {
+      "text": "晴台高架班车正线工作日隔十四分钟一班，只有晚间末班改走辅路。",
+      "age_seconds": 37844719
+    },
+    "z_timetable.b": {
+      "text": "晴台高架班车周日停运，周六沿用工作日间隔。",
+      "age_seconds": 17022350
+    },
+    "z_timetable.c": {
+      "text": "晴台高架临时接驳车服务只在音乐节三天有效。每八分钟一班的加班时刻表已撤销。",
+      "age_seconds": 2939181
+    },
+    "z_timetable.d": {
+      "text": "东岔班车早高峰十分钟一班，节假日也是如此。",
+      "age_seconds": 5272012
+    },
+    "z_timetable.e": {
+      "text": "晴台客服群猜测新开通的慢行道能让班车提前五分钟到站，运营方没公布试跑数据。",
+      "age_seconds": 1038443
+    },
+    "z_hydra.a": {
+      "text": "暖池水位传感器的上传字段 depth_mm 记录池底到水面的垂直距离。设备端先扣去固定偏置，再四舍五入。",
+      "age_seconds": 24020874
+    },
+    "z_hydra.b": {
+      "text": "暖池看板的 level_cm 是显示值，由 depth_mm 换算，保留一位小数。",
+      "age_seconds": 26785705
+    },
+    "z_hydra.c": {
+      "text": "冷池水位仪在出厂前校准，固定偏置三毫米。两池传感器型号不同。",
+      "age_seconds": 14776136
+    },
+    "z_hydra.d": {
+      "text": "暖池维护日志标注“偏置待定”，记录员临时填的五毫米不可用作标定值。",
+      "age_seconds": 260967
+    },
+    "z_hydra.e": {
+      "text": "暖池测试包里 depth_mm 的样例读数是四百二十。这个包没有对应的现场照片。",
+      "age_seconds": 9246598
+    },
+    "z_tree.a": {
+      "text": "砚台服务的文档树先按语言分组，每组按文章编号升序排列。无编号条目放在组末。",
+      "age_seconds": 43633829
+    },
+    "z_tree.b": {
+      "text": "砚台搜索结果使用另一套规则，先按标题命中词数，得分相同时再比较编号。",
+      "age_seconds": 24193860
+    },
+    "z_tree.c": {
+      "text": "砚台重建搜索索引的具体时间尚无决议。周五夜间只是会上举的例子。",
+      "age_seconds": 1038691
+    },
+    "z_tree.d": {
+      "text": "砚台上线了静态地图的新入口。该入口供爬虫抓取，按最近修改时间排序。",
+      "age_seconds": 1125122
+    },
+    "z_tree.e": {
+      "text": "砚台文档树叶节点可以单独收藏，父目录不显示收藏按钮。",
+      "age_seconds": 14862753
+    },
+    "z_roll.a": {
+      "text": "返照的公开安装包从 4.10 开始附带通用字库。4.1 的安装包只有西文字库。",
+      "age_seconds": 27217984
+    },
+    "z_roll.b": {
+      "text": "返照 4.10 实验包把字库留给安装后按需下载，包内没有任何字体文件。",
+      "age_seconds": 8037215
+    },
+    "z_roll.c": {
+      "text": "返照 4.11 发布计划中曾提出移除西文斜体，后来编辑组撤回了这个请求。发布包仍在制作。",
+      "age_seconds": 1384446
+    },
+    "z_roll.d": {
+      "text": "返照 4.10 的正式升级包保留个人书架，重置工具栏布局。",
+      "age_seconds": 4408477
+    },
+    "z_roll.e": {
+      "text": "返照 4.1 曾经在卸载步骤询问是否清除个人书架。",
+      "age_seconds": 33093308
+    },
+    "z_roll.f": {
+      "text": "返照的安卓端仍沿用独立版本号。安卓 4.10 不支持从旧设备迁移书架。",
+      "age_seconds": 3458139
+    },
+    "z_audio.a": {
+      "text": "旧港访谈的录音先转写再去识别化。保留说话顺序，把人名替换成角色编号。",
+      "age_seconds": 17368570
+    },
+    "z_audio.b": {
+      "text": "旧港访谈公开了逐句校对稿，没有公开原声。引用校对稿只标段号。",
+      "age_seconds": 15727001
+    },
+    "z_audio.c": {
+      "text": "匿名留言声称旧港项目的录音会在来年五月放出，资料管理方从未宣布日期。",
+      "age_seconds": 607032
+    },
+    "z_audio.d": {
+      "text": "东湾访谈已开放原声下载，引用音频时需要标起止秒数。",
+      "age_seconds": 5013463
+    },
+    "z_audio.e": {
+      "text": "旧港附录里的片段编号仅供查找内部底稿，不能放进公开引文。",
+      "age_seconds": 7864694
+    },
+    "e_routing.a": {
+      "text": "Silver Maple switched the event bus to at-least-once delivery. Consumers still discard duplicate receipts by order reference.",
+      "age_seconds": 29032725
+    },
+    "e_routing.b": {
+      "text": "The Silver Maple forum post promising exactly-once messages was written by a visitor. Maintainers disputed the claim.",
+      "age_seconds": 1989556
+    },
+    "e_routing.c": {
+      "text": "Silver Maple's public download endpoint uses the file digest to detect duplicate attachments.",
+      "age_seconds": 10024787
+    },
+    "e_routing.d": {
+      "text": "A mockup put a seven-day expiry on Silver Maple order references. Design review never approved an expiry.",
+      "age_seconds": 16677618
+    },
+    "e_routing.e": {
+      "text": "Silver Birch keeps receipt hashes for ten days. It does not share an order store with Maple.",
+      "age_seconds": 520849
+    },
+    "e_index.a": {
+      "text": "The Halftone pilot evaluates image matching within each gallery separately. A query never competes against its own source frame.",
+      "age_seconds": 24540080
+    },
+    "e_index.b": {
+      "text": "For the Halftone paper, the overall score is the unweighted mean of the per-gallery scores, including empty galleries as zeros.",
+      "age_seconds": 14431311
+    },
+    "e_index.c": {
+      "text": "In the supplementary speed run for Halftone, empty galleries are skipped to avoid timing a no-op.",
+      "age_seconds": 780142
+    },
+    "e_index.d": {
+      "text": "Halftone's discarded protocol pooled all matches across galleries. That spreadsheet is kept only for explaining the correction.",
+      "age_seconds": 40610573
+    },
+    "e_index.e": {
+      "text": "The paper reports 84 galleries before filtering. The number of empty galleries is not tabulated.",
+      "age_seconds": 7346604
+    },
+    "e_index.f": {
+      "text": "An unsigned sticky note inside the cover estimates twelve empty galleries. No count was checked.",
+      "age_seconds": 1125835
+    },
+    "e_handoff.a": {
+      "text": "North Hall signed for the display cases on Wednesday. All shelving was still in transit that afternoon.",
+      "age_seconds": 13826666
+    },
+    "e_handoff.b": {
+      "text": "South Hall confirmed receipt of the shelves on Friday. The packing slips say South, not North.",
+      "age_seconds": 1903497
+    },
+    "e_handoff.c": {
+      "text": "The North Hall handoff checklist requires a witness from the exhibition crew. A driver cannot sign as the witness.",
+      "age_seconds": 44498728
+    },
+    "e_handoff.d": {
+      "text": "North Hall's old booking calendar had a tentative Thursday delivery slot for the shelves. The carrier cancelled that slot.",
+      "age_seconds": 16418759
+    },
+    "e_handoff.e": {
+      "text": "North Hall installed the display cases beside the east stairwell.",
+      "age_seconds": 3113190
+    },
+    "e_gradient.a": {
+      "text": "Foxglove rescales gradients after summing across workers. The divisor is the global count of valid tokens in the update.",
+      "age_seconds": 18319621
+    },
+    "e_gradient.b": {
+      "text": "Foxglove's debug logger prints a local token count before synchronization. That log field is not used as the divisor.",
+      "age_seconds": 13567652
+    },
+    "e_gradient.c": {
+      "text": "A Foxglove notebook draft suggests using the number of workers as the divisor. No such change was merged.",
+      "age_seconds": 1558083
+    },
+    "e_gradient.d": {
+      "text": "The Foxglove reproduction used eight workers in total, two per host.",
+      "age_seconds": 19788514
+    },
+    "e_gradient.e": {
+      "text": "A separate project called Foxfire uses four workers per host. Its batch sampler follows a different contract.",
+      "age_seconds": 4495745
+    },
+    "e_gradient.f": {
+      "text": "Foxglove uses a fixed random seed for the validation sampler. The numeric value was removed from the release notes.",
+      "age_seconds": 28860576
+    },
+    "e_formats.a": {
+      "text": "Pilot Finch ships two readers. Reader R6 interprets offsets in bytes. Reader R6a interprets offsets in UTF-16 code units.",
+      "age_seconds": 53657407
+    },
+    "e_formats.b": {
+      "text": "In Pilot Finch, writer R6a saves a compressed copy of its input by default. To turn that off, clear the checkbox named Preserve source.",
+      "age_seconds": 3372638
+    },
+    "e_formats.c": {
+      "text": "A test harness for Pilot Finch reports all error offsets in lines regardless of reader version.",
+      "age_seconds": 8643069
+    },
+    "e_formats.d": {
+      "text": "Pilot Finch R7 was sketched in a design memo using character offsets. Nobody has signed off on a format.",
+      "age_seconds": 2076700
+    },
+    "e_formats.e": {
+      "text": "Finch Lite has its own R6 reader. Its offsets count Unicode scalar values.",
+      "age_seconds": 694331
+    },
+    "e_ceramics.a": {
+      "text": "Hearthstone mugs are identified by an incised crescent under the handle. The bowls have no mark.",
+      "age_seconds": 25663962
+    },
+    "e_ceramics.b": {
+      "text": "The new Hearthstone display cards show a stamped sun, which is the shop logo rather than the maker's mark.",
+      "age_seconds": 1731193
+    },
+    "e_ceramics.c": {
+      "text": "A discontinued Hearthstone mug from the trial batch had a blue dot inside the base. No trial mugs remain on sale.",
+      "age_seconds": 14000024
+    },
+    "e_ceramics.d": {
+      "text": "Curated Clay sells a crescent pendant, packaged with a red cord.",
+      "age_seconds": 8297655
+    },
+    "e_ceramics.e": {
+      "text": "A visitor said the Hearthstone potter works near the old pier. Staff could not verify the story.",
+      "age_seconds": 176086
+    },
+    "e_survey.a": {
+      "text": "During the Juniper interview round, two analysts each coded every transcript independently. A third analyst settled disagreements.",
+      "age_seconds": 34649717
+    },
+    "e_survey.b": {
+      "text": "The Juniper mailing list had 67 addresses. The report does not say how many people responded.",
+      "age_seconds": 9593748
+    },
+    "e_survey.c": {
+      "text": "An internal Juniper forecast expected 40 participants. It was never updated with actual attendance.",
+      "age_seconds": 28256179
+    },
+    "e_survey.d": {
+      "text": "Juniper's follow-up questionnaire may use an anonymous web form. Consent wording is still being reviewed.",
+      "age_seconds": 7088210
+    },
+    "e_survey.e": {
+      "text": "Field volunteers told a newsletter that Juniper had already launched its follow-up. The research office found no evidence of a launch.",
+      "age_seconds": 608241
+    },
+    "e_survey.f": {
+      "text": "The Alder survey achieved 34 valid responses after deduplication.",
+      "age_seconds": 10889872
+    },
+    "e_docs.a": {
+      "text": "The Quarry citation service treats a literal plus sign as a space in search terms, but keeps it unchanged inside a record identifier.",
+      "age_seconds": 7693103
+    },
+    "e_docs.b": {
+      "text": "In Quarry's exported bibliography, an ampersand in a title is escaped only in XML. CSV exports keep the original spelling.",
+      "age_seconds": 9939534
+    },
+    "e_docs.c": {
+      "text": "An older Quarry XML exporter dropped all ampersands. It was retired when the issue was found.",
+      "age_seconds": 31453165
+    },
+    "e_docs.d": {
+      "text": "Quarry Plus is a different product. It turns a plus sign into a hyphen in exported filenames.",
+      "age_seconds": 262796
+    },
+    "e_docs.e": {
+      "text": "Quarry logs only counts of malformed identifiers. It does not record the rejected identifiers themselves.",
+      "age_seconds": 8816427
+    },
+    "e_stream.a": {
+      "text": "Harbor Lab established a 1.8 metre reference level above the gauge zero at station P14. All tide anomalies at P14 are relative to that level.",
+      "age_seconds": 40957258
+    },
+    "e_stream.b": {
+      "text": "Harbor Lab station P41 uses a local reference level of 2.3 metres. Records from P14 and P41 must remain separate.",
+      "age_seconds": 5619689
+    },
+    "e_stream.c": {
+      "text": "At Harbor Lab P14, the display rounds tide anomalies to whole centimetres. Raw archives retain millimetres.",
+      "age_seconds": 15901320
+    },
+    "e_stream.d": {
+      "text": "Harbor Lab P14 outage tickets list a suspected power interruption, but no cause has been confirmed.",
+      "age_seconds": 781351
+    },
+    "e_stream.e": {
+      "text": "A proposed Harbor Lab P14 sensor swap was pencilled in for August. There is no work order yet.",
+      "age_seconds": 1040582
+    },
+    "e_rank.a": {
+      "text": "For Comet Cache, a miss is recorded only after checking both the hot tier and the cold tier. A hot-tier miss alone does not count.",
+      "age_seconds": 26010213
+    },
+    "e_rank.b": {
+      "text": "Comet Cache's local dashboard shows hot-tier misses for debugging, even if a cold lookup later succeeds.",
+      "age_seconds": 2336644
+    },
+    "e_rank.c": {
+      "text": "The obsolete Comet billing guide charged for each hot-tier miss. Finance removed that guide without publishing a replacement price.",
+      "age_seconds": 51843875
+    },
+    "e_rank.d": {
+      "text": "A Comet Cache test trace shows a 14 ms median cold lookup. The trace came from a simulation, not production.",
+      "age_seconds": 781506
+    },
+    "e_rank.e": {
+      "text": "A production probe measured a 3 ms median hot lookup in Comet Cache.",
+      "age_seconds": 9680737
+    },
+    "e_build.a": {
+      "text": "For Lantern build 310, the macOS package contains a universal executable; the Linux package is built only for x86_64.",
+      "age_seconds": 26960768
+    },
+    "e_build.b": {
+      "text": "Lantern build 301 was distributed for Linux arm64 as well as x86_64.",
+      "age_seconds": 19530399
+    },
+    "e_build.c": {
+      "text": "Lantern build 310 installs sample assets only after the user opts in. The editor always installs its bundled help index.",
+      "age_seconds": 4756030
+    },
+    "e_build.d": {
+      "text": "A Lantern developer floated a new 311 build for Linux arm64. Release engineering has not announced a build matrix.",
+      "age_seconds": 608861
+    },
+    "e_build.e": {
+      "text": "Lantern SDK 310 targets a simulator and has no standalone editor.",
+      "age_seconds": 1645692
+    },
+    "e_build.f": {
+      "text": "Lantern build 310 caches sample downloads for a week. This does not cover locally generated project files.",
+      "age_seconds": 18148123
+    },
+    "e_seats.a": {
+      "text": "During the Finchley workshop, badge holders enter through the garden gate. The main gate is reserved for exhibitors unloading equipment.",
+      "age_seconds": 15815354
+    },
+    "e_seats.b": {
+      "text": "The withdrawn Finchley invitation offered a shuttle from the station. The organizers canceled the shuttle before registration opened.",
+      "age_seconds": 34996185
+    },
+    "e_seats.c": {
+      "text": "Finchley workshop equipment rental is included in the exhibitor fee. Additional extension cords must be reserved separately.",
+      "age_seconds": 1732216
+    },
+    "e_seats.d": {
+      "text": "Parking on Finchley Lane is limited to two hours on weekdays. The lane lies outside the workshop grounds.",
+      "age_seconds": 9940247
+    },
+    "e_seats.e": {
+      "text": "A volunteer guessed that an extra cord would cost five pounds. The desk has not confirmed any charge.",
+      "age_seconds": 177078
+    },
+    "e_shapes.a": {
+      "text": "In the Arco geometry benchmark, the submitted coordinates are in metres. The evaluator reports the squared error in square centimetres.",
+      "age_seconds": 25146709
+    },
+    "e_shapes.b": {
+      "text": "The Arco renderer accepts a millimetre mesh only for illustrative figures. It cannot produce benchmark scores.",
+      "age_seconds": 17802740
+    },
+    "e_shapes.c": {
+      "text": "A draft Arco leaderboard column labeled RMSE was removed. It never contained measurements.",
+      "age_seconds": 1473171
+    },
+    "e_shapes.d": {
+      "text": "The Arco evaluation averages within a scene before averaging across scenes. Each scene gets equal weight, even if it has fewer points.",
+      "age_seconds": 12446002
+    },
+    "e_shapes.e": {
+      "text": "The Arco paper's illustration shows a subsample of 256 points. The evaluation point count varies by scene.",
+      "age_seconds": 14087633
+    },
+    "e_rehearsal.a": {
+      "text": "The Rook ensemble rehearses the opening section without brass. Percussion joins only at the return of the theme.",
+      "age_seconds": 55041264
+    },
+    "e_rehearsal.b": {
+      "text": "Rook's recording session used the full ensemble from the first bar. The recording is not a rehearsal guide.",
+      "age_seconds": 14865295
+    },
+    "e_rehearsal.c": {
+      "text": "The Rook rehearsal coordinator assigns seats in order of arrival. Visitors take the balcony.",
+      "age_seconds": 7866926
+    },
+    "e_rehearsal.d": {
+      "text": "A booklet for the unrelated Rock ensemble promises visitors front row seats.",
+      "age_seconds": 6225357
+    },
+    "e_rehearsal.e": {
+      "text": "Rook's first rehearsal room had a folding screen behind the conductor. The ensemble left that room in April.",
+      "age_seconds": 21604588
+    },
+    "e_rehearsal.f": {
+      "text": "A noticeboard suggestion to rehearse twice a week is awaiting a vote.",
+      "age_seconds": 955019
+    },
+    "z_publish.a": {
+      "text": "草场数据集主页原先把内测签收时点写成了开放下载日期，管理员在勘误里撤回了这个日期。公开下载时间目前没有公布。",
+      "age_seconds": 7694250
+    },
+    "z_publish.b": {
+      "text": "草场数据内测人员签收表上登记的是五月十二日。",
+      "age_seconds": 14001481
+    },
+    "z_publish.c": {
+      "text": "群聊里转发的“草场六月开放下载”来自截图猜测，尚无正式来源。",
+      "age_seconds": 1214312
+    },
+    "z_publish.d": {
+      "text": "草场数据集的摘要表已经可以直接下载。原始轨迹没有放进摘要表，等待另行开放。",
+      "age_seconds": 7003143
+    },
+    "z_deploy.a": {
+      "text": "织锦的 PATCH /draft 只落临时草稿，HTTP 202 表示接收，不等于写入完成。",
+      "age_seconds": 15211174
+    },
+    "z_deploy.b": {
+      "text": "织锦必须等到订阅流出现 draft.saved 才可以关闭本地编辑器。网络连接中断后，客户端从最后确认的游标恢复。",
+      "age_seconds": 22382405
+    },
+    "z_deploy.c": {
+      "text": "织锦插件作者准备新增 draft.flushed 作为写盘通知，但服务器协议目前没有这个事件。",
+      "age_seconds": 609636
+    },
+    "z_deploy.d": {
+      "text": "DELETE /draft 返回 204 后，织锦客户端本地立即移除副本。",
+      "age_seconds": 13915267
+    },
+    "z_deploy.e": {
+      "text": "织锦的单个草稿大小上限是 6 MiB，超过后不会自动拆分。",
+      "age_seconds": 17371298
+    },
+    "z_negative.a": {
+      "text": "芦花试验的审稿回复核对了区间定义，误差棒画的是样本标准差，不是标准误。",
+      "age_seconds": 14692929
+    },
+    "z_negative.b": {
+      "text": "芦花附图暂拟改画置信区间，尚未落实，现有图未变。",
+      "age_seconds": 2856160
+    },
+    "z_negative.c": {
+      "text": "芦花检测误差的均值在复测时下降了，但没有做显著性检验。稿件已删掉“显著改善”这一措辞。",
+      "age_seconds": 9940991
+    },
+    "z_negative.d": {
+      "text": "芦花代码核对时确认测试池排除了训练样本，没有发现交叉污染。",
+      "age_seconds": 4411422
+    },
+    "e_cart.a": {
+      "text": "Petrel orders can be staged but not billed in the tablet sandbox. The staging confirmation is provisional.",
+      "age_seconds": 5621053
+    },
+    "e_cart.b": {
+      "text": "Petrel stores charge a deposit only when an order is marked Packed. A staged order alone does not trigger a deposit.",
+      "age_seconds": 35429084
+    },
+    "e_cart.c": {
+      "text": "A support answer claiming a flat ten dollar Petrel deposit has been retracted. No amount has been announced in its place.",
+      "age_seconds": 1041915
+    },
+    "e_cart.d": {
+      "text": "Petrel has no cancellation fee for staged orders. Packed orders are subject to a separate policy.",
+      "age_seconds": 10545946
+    },
+    "e_query.a": {
+      "text": "In the Oriel API, include_null=false suppresses missing fields. Explicit zeroes are always retained.",
+      "age_seconds": 25233977
+    },
+    "e_query.b": {
+      "text": "The Oriel parser accepts NULL as an empty cell in tabular imports. The parser does not run on API responses.",
+      "age_seconds": 2597208
+    },
+    "e_query.c": {
+      "text": "Oriel reports a missing page cursor as a null value, which the API can omit when null suppression is enabled.",
+      "age_seconds": 21259639
+    },
+    "e_query.d": {
+      "text": "Oriel support has not documented any default page size. A sample payload shows five rows just to illustrate the schema.",
+      "age_seconds": 610070
+    },
+    "e_query.e": {
+      "text": "Oriel's bulk import caps each table at 5000 rows.",
+      "age_seconds": 35429301
+    },
+    "e_no_call.a": {
+      "text": "Rivet's freeze review ended without a deployment decision. Friday remains a suggestion and no production slot is reserved.",
+      "age_seconds": 2510932
+    },
+    "e_no_call.b": {
+      "text": "The Rivet staging rehearsal ran on Thursday morning, using a local snapshot.",
+      "age_seconds": 5621363
+    },
+    "e_no_call.c": {
+      "text": "The maintenance board withdrew an earlier Rivet production reservation for Tuesday afternoon.",
+      "age_seconds": 16421394
+    },
+    "e_no_call.d": {
+      "text": "A Rivet rollback drill is complete only after both the reader and writer pass a live check.",
+      "age_seconds": 27307825
+    },
+    "x_granite.a": {
+      "text": "花岗岩台账的导入插件 GranitePipe 在导入每一批前核对字段数量，字段不符时整批退回。",
+      "age_seconds": 23333456
+    },
+    "x_granite.b": {
+      "text": "GranitePipe's export command validates the destination filename. It does not check column counts.",
+      "age_seconds": 3807087
+    },
+    "x_granite.c": {
+      "text": "GranitePipe 的导出文件固定按日期升序排列。",
+      "age_seconds": 5707918
+    },
+    "x_granite.d": {
+      "text": "A date sorting option on GranitePipe imports is only an open feature request.",
+      "age_seconds": 1128749
+    },
+    "x_orchard.a": {
+      "text": "OrchardView ships statistics as JSON Lines, one orchard per line. A second file contains a map preview.",
+      "age_seconds": 23851980
+    },
+    "x_orchard.b": {
+      "text": "OrchardView 地图预览使用 PNG，预览图不带任何统计表。",
+      "age_seconds": 3116011
+    },
+    "x_orchard.c": {
+      "text": "Departure notes for OrchardView forbid reusing a random split across seasons; each season gets an independent split.",
+      "age_seconds": 29036042
+    },
+    "x_orchard.d": {
+      "text": "OrchardView 曾考虑启用固定随机种子 17，讨论结束时该提案已经撤回。",
+      "age_seconds": 956073
+    }
+  },
+  "insert": [
+    "e_gradient.f",
+    "z_replay.d",
+    "x_orchard.b",
+    "e_rehearsal.e",
+    "z_hydra.a",
+    "z_graph.b",
+    "z_archive.b",
+    "e_index.b",
+    "z_mosaic.e",
+    "z_mosaic.b",
+    "z_roll.d",
+    "e_index.e",
+    "e_index.c",
+    "z_ferry.a",
+    "e_query.b",
+    "z_graph.a",
+    "e_query.c",
+    "e_rehearsal.f",
+    "e_seats.c",
+    "e_routing.c",
+    "z_hold.e",
+    "e_rehearsal.b",
+    "z_archive.a",
+    "z_baker.c",
+    "z_roll.f",
+    "z_mosaic.d",
+    "e_stream.b",
+    "z_hold.a",
+    "e_build.a",
+    "z_tree.e",
+    "z_eval.e",
+    "e_shapes.c",
+    "e_index.f",
+    "z_hydra.e",
+    "e_build.c",
+    "e_query.e",
+    "e_seats.a",
+    "e_handoff.b",
+    "e_gradient.a",
+    "z_deploy.a",
+    "z_deploy.c",
+    "e_cart.a",
+    "e_build.d",
+    "z_negative.b",
+    "z_graph.e",
+    "e_handoff.e",
+    "z_publish.a",
+    "e_handoff.d",
+    "e_routing.a",
+    "z_audio.c",
+    "z_timetable.e",
+    "z_editor.e",
+    "e_formats.a",
+    "z_baker.a",
+    "z_deploy.e",
+    "z_ferry.e",
+    "z_audio.d",
+    "x_orchard.c",
+    "z_replay.e",
+    "e_no_call.c",
+    "e_ceramics.e",
+    "z_replay.a",
+    "e_formats.b",
+    "e_survey.d",
+    "z_hydra.c",
+    "e_routing.e",
+    "z_graph.f",
+    "x_granite.b",
+    "z_roll.b",
+    "e_stream.e",
+    "z_tree.b",
+    "e_formats.d",
+    "e_ceramics.a",
+    "e_ceramics.d",
+    "z_eval.f",
+    "z_graph.d",
+    "e_index.d",
+    "e_shapes.d",
+    "e_rehearsal.c",
+    "z_roll.a",
+    "e_survey.c",
+    "e_docs.b",
+    "e_query.d",
+    "z_graph.c",
+    "z_baker.b",
+    "z_tree.d",
+    "z_eval.c",
+    "e_seats.b",
+    "e_query.a",
+    "e_shapes.e",
+    "z_audio.b",
+    "z_archive.f",
+    "z_timetable.b",
+    "z_timetable.a",
+    "e_survey.f",
+    "e_stream.a",
+    "z_replay.c",
+    "e_ceramics.c",
+    "z_archive.d",
+    "e_survey.a",
+    "e_cart.d",
+    "e_routing.b",
+    "e_routing.d",
+    "e_formats.c",
+    "e_docs.a",
+    "e_no_call.b",
+    "e_rank.d",
+    "z_mosaic.c",
+    "e_shapes.b",
+    "z_hold.c",
+    "z_replay.b",
+    "e_rank.c",
+    "e_stream.d",
+    "z_timetable.d",
+    "e_seats.d",
+    "e_stream.c",
+    "e_handoff.a",
+    "x_orchard.a",
+    "z_ferry.c",
+    "e_build.b",
+    "e_seats.e",
+    "e_docs.c",
+    "z_editor.c",
+    "e_survey.e",
+    "z_eval.b",
+    "e_index.a",
+    "z_hydra.d",
+    "e_ceramics.b",
+    "z_baker.d",
+    "z_negative.a",
+    "x_granite.c",
+    "x_granite.d",
+    "z_roll.c",
+    "z_publish.d",
+    "z_hold.d",
+    "e_rank.e",
+    "z_publish.c",
+    "z_editor.d",
+    "z_ferry.b",
+    "z_hydra.b",
+    "x_orchard.d",
+    "z_deploy.d",
+    "z_archive.c",
+    "e_no_call.d",
+    "z_timetable.c",
+    "e_docs.e",
+    "z_mosaic.a",
+    "x_granite.a",
+    "e_build.e",
+    "z_negative.d",
+    "e_no_call.a",
+    "z_roll.e",
+    "z_audio.a",
+    "e_rehearsal.a",
+    "z_mosaic.f",
+    "e_build.f",
+    "e_survey.b",
+    "e_cart.c",
+    "e_gradient.c",
+    "z_audio.e",
+    "e_gradient.e",
+    "z_editor.b",
+    "z_baker.e",
+    "e_docs.d",
+    "e_formats.e",
+    "z_eval.d",
+    "e_rank.b",
+    "z_negative.c",
+    "e_rehearsal.d",
+    "e_gradient.d",
+    "z_editor.a",
+    "e_handoff.c",
+    "z_publish.b",
+    "z_eval.a",
+    "e_rank.a",
+    "z_tree.c",
+    "z_tree.a",
+    "z_archive.e",
+    "e_gradient.b",
+    "z_deploy.b",
+    "z_hold.b",
+    "e_cart.b",
+    "z_ferry.d",
+    "e_shapes.a"
+  ],
+  "queries": [
+    {
+      "id": "e_survey.07",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "subject",
+      "query": "Juniper valid questionnaire responses after duplicate removal?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_survey.f": "subject",
+        "e_survey.b": "scope"
+      }
+    },
+    {
+      "id": "e_query.04",
+      "lang": "en",
+      "scene": "e_query",
+      "split": "primary",
+      "kind": "status",
+      "query": "Is a default page size documented for Oriel?",
+      "evidence": "e_query.d",
+      "snippet": "has not documented",
+      "traps": {}
+    },
+    {
+      "id": "e_ceramics.03",
+      "lang": "en",
+      "scene": "e_ceramics",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Are Hearthstone bowls marked?",
+      "evidence": "e_ceramics.a",
+      "snippet": "bowls have no mark",
+      "traps": {
+        "e_ceramics.b": "scope"
+      }
+    },
+    {
+      "id": "e_survey.05",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "On what date did the Juniper follow-up questionnaire go live?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_survey.e": "rumor",
+        "e_survey.d": "draft"
+      }
+    },
+    {
+      "id": "e_cart.04",
+      "lang": "en",
+      "scene": "e_cart",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Is there a fee to cancel a Petrel order while it's only staged?",
+      "evidence": "e_cart.d",
+      "snippet": "no cancellation fee",
+      "traps": {
+        "e_cart.b": "scope"
+      }
+    },
+    {
+      "id": "e_build.03",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "condition",
+      "query": "With the optional downloads disabled, does the Lantern 310 editor still get help?",
+      "evidence": "e_build.c",
+      "snippet": "always installs its bundled help index",
+      "traps": {
+        "e_build.e": "subject"
+      }
+    },
+    {
+      "id": "z_tree.07",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "scope",
+      "query": "砚台收藏夹列表用什么规则排序？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_tree.a": "scope",
+        "z_tree.b": "scope",
+        "z_tree.d": "scope"
+      }
+    },
+    {
+      "id": "e_build.04",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "When will Lantern 310 discard cached copies of downloaded examples?",
+      "evidence": "e_build.f",
+      "snippet": "a week",
+      "traps": {}
+    },
+    {
+      "id": "e_handoff.01",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "direct",
+      "query": "When did North Hall receive the display cases?",
+      "evidence": "e_handoff.a",
+      "snippet": "Wednesday",
+      "traps": {
+        "e_handoff.b": "subject"
+      }
+    },
+    {
+      "id": "e_gradient.06",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "subject",
+      "query": "How are gradients normalized in Foxfire?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_gradient.a": "subject",
+        "e_gradient.c": "subject"
+      }
+    },
+    {
+      "id": "e_query.02",
+      "lang": "en",
+      "scene": "e_query",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Does Oriel drop a numeric zero when I suppress nulls in the API?",
+      "evidence": "e_query.a",
+      "snippet": "Explicit zeroes are always retained",
+      "traps": {
+        "e_query.b": "scope"
+      }
+    },
+    {
+      "id": "z_mosaic.04",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "direct",
+      "query": "鹿台补采飞行高度",
+      "evidence": "z_mosaic.f",
+      "snippet": "二百八十米",
+      "traps": {
+        "z_mosaic.e": "rumor"
+      }
+    },
+    {
+      "id": "e_ceramics.06",
+      "lang": "en",
+      "scene": "e_ceramics",
+      "split": "primary",
+      "kind": "missing",
+      "query": "What year did Hearthstone discontinue the test mugs?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_negative.02",
+      "lang": "zh",
+      "scene": "z_negative",
+      "split": "primary",
+      "kind": "status",
+      "query": "芦花复测后做过显著性检验吗？",
+      "evidence": "z_negative.c",
+      "snippet": "没有做显著性检验",
+      "traps": {}
+    },
+    {
+      "id": "z_editor.01",
+      "lang": "zh",
+      "scene": "z_editor",
+      "split": "primary",
+      "kind": "direct",
+      "query": "杏林手册参考文献排序",
+      "evidence": "z_editor.c",
+      "snippet": "首次引用顺序",
+      "traps": {
+        "z_editor.e": "subject"
+      }
+    },
+    {
+      "id": "z_graph.01",
+      "lang": "zh",
+      "scene": "z_graph",
+      "split": "primary",
+      "kind": "direct",
+      "query": "鹅卵图主实验打乱什么",
+      "evidence": "z_graph.a",
+      "snippet": "只打乱边权",
+      "traps": {
+        "z_graph.b": "scope"
+      }
+    },
+    {
+      "id": "e_docs.04",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "condition",
+      "query": "What happens to an ampersand in a CSV title exported by Quarry?",
+      "evidence": "e_docs.b",
+      "snippet": "keep the original spelling",
+      "traps": {
+        "e_docs.c": "scope"
+      }
+    },
+    {
+      "id": "z_mosaic.03",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "有人坚持穗谷那份底图按左上角算，定稿到底把位置放哪？",
+      "evidence": "z_mosaic.a",
+      "snippet": "像元中心",
+      "traps": {
+        "z_mosaic.b": "rumor",
+        "z_mosaic.c": "subject"
+      }
+    },
+    {
+      "id": "e_gradient.05",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "missing",
+      "query": "What exact seed was used for the Foxglove validation sampler?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_gradient.f": "scope"
+      }
+    },
+    {
+      "id": "e_seats.06",
+      "lang": "en",
+      "scene": "e_seats",
+      "split": "primary",
+      "kind": "scope",
+      "query": "What is the weekday parking limit inside the Finchley workshop grounds?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_seats.d": "scope"
+      }
+    },
+    {
+      "id": "e_formats.06",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "wrong_version",
+      "query": "Does writer R6 in Pilot Finch compress a copy of the input by default?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_formats.b": "version"
+      }
+    },
+    {
+      "id": "z_hold.06",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "车间校准确定采购哪款独立温箱？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_hold.e": "draft"
+      }
+    },
+    {
+      "id": "z_hydra.03",
+      "lang": "zh",
+      "scene": "z_hydra",
+      "split": "primary",
+      "kind": "direct",
+      "query": "暖池 level_cm 保留几位小数",
+      "evidence": "z_hydra.b",
+      "snippet": "一位小数",
+      "traps": {
+        "z_hydra.a": "scope"
+      }
+    },
+    {
+      "id": "e_no_call.04",
+      "lang": "en",
+      "scene": "e_no_call",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Can I sign off a Rivet rollback exercise after checking only the read path?",
+      "evidence": "e_no_call.d",
+      "snippet": "both the reader and writer",
+      "traps": {}
+    },
+    {
+      "id": "e_ceramics.05",
+      "lang": "en",
+      "scene": "e_ceramics",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "Where is the verified address of the Hearthstone pottery studio?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_ceramics.e": "rumor"
+      }
+    },
+    {
+      "id": "x_orchard.03",
+      "lang": "zh",
+      "scene": "x_orchard",
+      "split": "cross",
+      "kind": "retired",
+      "query": "OrchardView 发布流程最终用的随机种子是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "x_orchard.d": "retired",
+        "x_orchard.c": "scope"
+      }
+    },
+    {
+      "id": "z_timetable.05",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "晴台运营方实测慢行道投入后省了多少分钟？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_timetable.e": "rumor"
+      }
+    },
+    {
+      "id": "z_ferry.03",
+      "lang": "zh",
+      "scene": "z_ferry",
+      "split": "primary",
+      "kind": "condition",
+      "query": "把折叠车收好装进包里，西泠渡按什么计？",
+      "evidence": "z_ferry.e",
+      "snippet": "随身行李",
+      "traps": {}
+    },
+    {
+      "id": "z_eval.02",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "direct",
+      "query": "砾石检索总榜怎么聚合",
+      "evidence": "z_eval.a",
+      "snippet": "对问题取算术平均",
+      "traps": {
+        "z_eval.b": "scope"
+      }
+    },
+    {
+      "id": "z_deploy.03",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "status",
+      "query": "织锦服务端目前支持 draft.flushed 事件吗",
+      "evidence": "z_deploy.c",
+      "snippet": "目前没有这个事件",
+      "traps": {
+        "z_deploy.b": "scope"
+      }
+    },
+    {
+      "id": "z_deploy.04",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "织锦稿子写得太大，后台会帮我切成几份吗",
+      "evidence": "z_deploy.e",
+      "snippet": "不会自动拆分",
+      "traps": {}
+    },
+    {
+      "id": "z_timetable.04",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "historical",
+      "query": "音乐节那份撤下来的晴台接驳表曾经几分钟一班？",
+      "evidence": "z_timetable.c",
+      "snippet": "八分钟",
+      "traps": {
+        "z_timetable.a": "era"
+      }
+    },
+    {
+      "id": "e_docs.05",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Can I recover the exact rejected IDs from Quarry logs?",
+      "evidence": "e_docs.e",
+      "snippet": "does not record the rejected identifiers",
+      "traps": {}
+    },
+    {
+      "id": "e_survey.01",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Juniper interview disagreement resolution",
+      "evidence": "e_survey.a",
+      "snippet": "A third analyst",
+      "traps": {}
+    },
+    {
+      "id": "e_routing.06",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "missing",
+      "query": "Which region hosts the Silver Maple event bus?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_mosaic.07",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "scope",
+      "query": "鹿台正射底图用的哪一个像素基准？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_mosaic.a": "subject",
+        "z_mosaic.c": "scope"
+      }
+    },
+    {
+      "id": "z_timetable.06",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "missing",
+      "query": "晴台高架班车工作日首班时刻",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_timetable.a": "scope"
+      }
+    },
+    {
+      "id": "e_docs.07",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "missing",
+      "query": "How many malformed identifiers did Quarry see last week?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_deploy.05",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "missing",
+      "query": "一个织锦用户最多同时存几份草稿？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_deploy.e": "scope"
+      }
+    },
+    {
+      "id": "e_rehearsal.03",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "condition",
+      "query": "I'm just watching the Rook rehearsal. Where do I sit?",
+      "evidence": "e_rehearsal.c",
+      "snippet": "balcony",
+      "traps": {
+        "e_rehearsal.d": "subject"
+      }
+    },
+    {
+      "id": "x_granite.02",
+      "lang": "en",
+      "scene": "x_granite",
+      "split": "cross",
+      "kind": "direct",
+      "query": "GranitePipe export sort order",
+      "evidence": "x_granite.c",
+      "snippet": "按日期升序",
+      "traps": {
+        "x_granite.d": "scope"
+      }
+    },
+    {
+      "id": "z_roll.02",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "version",
+      "query": "返照 4.1 自带哪些字库",
+      "evidence": "z_roll.a",
+      "snippet": "只有西文字库",
+      "traps": {
+        "z_roll.b": "version"
+      }
+    },
+    {
+      "id": "z_baker.04",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "condition",
+      "query": "要给青藤的外箱也印避光吗？",
+      "evidence": "z_baker.a",
+      "snippet": "标签无特殊要求",
+      "traps": {}
+    },
+    {
+      "id": "e_index.02",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "condition",
+      "query": "What does an empty gallery contribute to the main Halftone metric?",
+      "evidence": "e_index.b",
+      "snippet": "zeros",
+      "traps": {
+        "e_index.c": "scope"
+      }
+    },
+    {
+      "id": "z_publish.04",
+      "lang": "zh",
+      "scene": "z_publish",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "想先看看草场的概况，现在哪一份表能拿到？",
+      "evidence": "z_publish.d",
+      "snippet": "摘要表",
+      "traps": {}
+    },
+    {
+      "id": "e_routing.02",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "How does a Silver Maple consumer recognize an order receipt it already handled?",
+      "evidence": "e_routing.a",
+      "snippet": "order reference",
+      "traps": {
+        "e_routing.c": "scope",
+        "e_routing.e": "subject"
+      }
+    },
+    {
+      "id": "z_graph.03",
+      "lang": "zh",
+      "scene": "z_graph",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "清理鹅卵图时，两点间重复连了好几次的边怎么处理？",
+      "evidence": "z_graph.c",
+      "snippet": "保留了所有平行边",
+      "traps": {}
+    },
+    {
+      "id": "z_ferry.06",
+      "lang": "zh",
+      "scene": "z_ferry",
+      "split": "primary",
+      "kind": "subject",
+      "query": "北堤渡的单车票能带几个人？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_ferry.e": "subject"
+      }
+    },
+    {
+      "id": "z_roll.07",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "missing",
+      "query": "返照实验包字库下载站的镜像有几个？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "e_routing.05",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "After how many days do Silver Maple order references officially expire?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_routing.d": "draft",
+        "e_routing.e": "subject"
+      }
+    },
+    {
+      "id": "e_no_call.02",
+      "lang": "en",
+      "scene": "e_no_call",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "Which day is Rivet's production deployment locked in for?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_no_call.a": "draft",
+        "e_no_call.b": "scope",
+        "e_no_call.c": "retired"
+      }
+    },
+    {
+      "id": "e_handoff.04",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Can the truck driver be our witness when North Hall takes delivery?",
+      "evidence": "e_handoff.c",
+      "snippet": "A driver cannot sign",
+      "traps": {}
+    },
+    {
+      "id": "z_roll.03",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "condition",
+      "query": "下载返照 4.10 的实验构建，不联网的话包里能找到字体吗？",
+      "evidence": "z_roll.b",
+      "snippet": "包内没有任何字体文件",
+      "traps": {
+        "z_roll.a": "scope"
+      }
+    },
+    {
+      "id": "z_eval.01",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "砾石比赛第一条对的结果排得越靠后会怎么折算进总成绩？",
+      "evidence": "z_eval.a",
+      "snippet": "倒数排名",
+      "traps": {
+        "z_eval.b": "scope",
+        "z_eval.f": "scope"
+      }
+    },
+    {
+      "id": "x_granite.04",
+      "lang": "en",
+      "scene": "x_granite",
+      "split": "cross",
+      "kind": "tentative",
+      "query": "Which date order does GranitePipe now enforce on incoming data?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "x_granite.c": "scope",
+        "x_granite.d": "draft"
+      }
+    },
+    {
+      "id": "e_gradient.02",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "In Foxglove, do I divide by what this worker saw or by what the whole job saw?",
+      "evidence": "e_gradient.a",
+      "snippet": "global count of valid tokens",
+      "traps": {
+        "e_gradient.b": "scope"
+      }
+    },
+    {
+      "id": "z_eval.07",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "砾石判重时单独删掉了多少题？不含主动撤下的。",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_eval.d": "scope",
+        "z_eval.e": "scope"
+      }
+    },
+    {
+      "id": "x_orchard.02",
+      "lang": "zh",
+      "scene": "x_orchard",
+      "split": "cross",
+      "kind": "rewrite",
+      "query": "OrchardView 换到下一个季节时，还能沿用上次的随机划分吗？",
+      "evidence": "x_orchard.c",
+      "snippet": "each season gets an independent split",
+      "traps": {
+        "x_orchard.d": "retired"
+      }
+    },
+    {
+      "id": "e_build.06",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "Which Linux architectures did release engineering commit to for Lantern 311?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_build.d": "draft",
+        "e_build.b": "version"
+      }
+    },
+    {
+      "id": "z_deploy.02",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "condition",
+      "query": "织锦那边已经给了 202，还得等哪个事件才可以退出？",
+      "evidence": "z_deploy.b",
+      "snippet": "draft.saved",
+      "traps": {
+        "z_deploy.a": "scope",
+        "z_deploy.c": "draft"
+      }
+    },
+    {
+      "id": "e_survey.06",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "Which submission channel was approved for the Juniper follow-up?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_survey.d": "draft"
+      }
+    },
+    {
+      "id": "z_graph.02",
+      "lang": "zh",
+      "scene": "z_graph",
+      "split": "primary",
+      "kind": "condition",
+      "query": "鹅卵图那条对照线换了特征，还会把点的位置挪走吗？",
+      "evidence": "z_graph.b",
+      "snippet": "不会重排节点的空间坐标",
+      "traps": {
+        "z_graph.a": "scope"
+      }
+    },
+    {
+      "id": "e_cart.03",
+      "lang": "en",
+      "scene": "e_cart",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Which step in a Petrel store actually triggers a deposit?",
+      "evidence": "e_cart.b",
+      "snippet": "marked Packed",
+      "traps": {
+        "e_cart.a": "scope"
+      }
+    },
+    {
+      "id": "z_negative.05",
+      "lang": "zh",
+      "scene": "z_negative",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "芦花附图采用的置信区间水平是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_negative.b": "draft",
+        "z_negative.a": "scope"
+      }
+    },
+    {
+      "id": "z_replay.02",
+      "lang": "zh",
+      "scene": "z_replay",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "演示时有人说环境声搬到左边了，鹭羽交付的立体声预览到底在哪边？",
+      "evidence": "z_replay.a",
+      "snippet": "环境音放在右边",
+      "traps": {
+        "z_replay.b": "retired"
+      }
+    },
+    {
+      "id": "e_routing.01",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Silver Maple event delivery guarantee",
+      "evidence": "e_routing.a",
+      "snippet": "at-least-once",
+      "traps": {
+        "e_routing.b": "rumor"
+      }
+    },
+    {
+      "id": "e_rank.06",
+      "lang": "en",
+      "scene": "e_rank",
+      "split": "primary",
+      "kind": "missing",
+      "query": "Comet Cache 99th percentile hot lookup latency?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_rank.d": "scope",
+        "e_rank.e": "scope"
+      }
+    },
+    {
+      "id": "z_hold.07",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "missing",
+      "query": "温漂复测那天的实测室温是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_archive.01",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "version",
+      "query": "雨痕 v2.7 Windows 导出行尾",
+      "evidence": "z_archive.a",
+      "snippet": "CRLF",
+      "traps": {
+        "z_archive.b": "version",
+        "z_archive.d": "scope"
+      }
+    },
+    {
+      "id": "z_publish.05",
+      "lang": "zh",
+      "scene": "z_publish",
+      "split": "primary",
+      "kind": "scope",
+      "query": "草场摘要表是几月几日上线的？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_publish.b": "scope"
+      }
+    },
+    {
+      "id": "e_seats.01",
+      "lang": "en",
+      "scene": "e_seats",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Finchley workshop badge entrance",
+      "evidence": "e_seats.a",
+      "snippet": "garden gate",
+      "traps": {}
+    },
+    {
+      "id": "e_query.06",
+      "lang": "en",
+      "scene": "e_query",
+      "split": "primary",
+      "kind": "missing",
+      "query": "How many tables can one Oriel import contain?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_query.e": "scope"
+      }
+    },
+    {
+      "id": "e_build.07",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "scope",
+      "query": "How long does Lantern 310 keep projects created on this machine?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_build.f": "scope"
+      }
+    },
+    {
+      "id": "z_timetable.07",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "subject",
+      "query": "东岔班车周日的停运公告是什么时候发的？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_timetable.b": "subject"
+      }
+    },
+    {
+      "id": "e_survey.02",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Did the two Juniper coders split the transcripts between them or both read the lot?",
+      "evidence": "e_survey.a",
+      "snippet": "each coded every transcript independently",
+      "traps": {}
+    },
+    {
+      "id": "e_rehearsal.04",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Was everyone playing at the start of the Rook recording?",
+      "evidence": "e_rehearsal.b",
+      "snippet": "full ensemble",
+      "traps": {
+        "e_rehearsal.a": "scope"
+      }
+    },
+    {
+      "id": "z_archive.06",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "missing",
+      "query": "雨痕 v2.8 归档的压缩级别设成几？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_archive.04",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "direct",
+      "query": "雨痕导入从什么版本开始兼容两种换行？",
+      "evidence": "z_archive.d",
+      "snippet": "v2.6",
+      "traps": {
+        "z_archive.a": "scope",
+        "z_archive.b": "scope"
+      }
+    },
+    {
+      "id": "e_index.07",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "missing",
+      "query": "Halftone camera lens model?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_replay.06",
+      "lang": "zh",
+      "scene": "z_replay",
+      "split": "primary",
+      "kind": "missing",
+      "query": "鹭羽字幕默认采用哪种字体？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_timetable.01",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "direct",
+      "query": "晴台高架工作日发车间隔",
+      "evidence": "z_timetable.a",
+      "snippet": "十四分钟",
+      "traps": {
+        "z_timetable.c": "retired",
+        "z_timetable.d": "subject"
+      }
+    },
+    {
+      "id": "z_hold.04",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "historical",
+      "query": "追溯一下，作废的那张车间卡写的是静置几分钟？",
+      "evidence": "z_hold.c",
+      "snippet": "十二分钟",
+      "traps": {
+        "z_hold.a": "era"
+      }
+    },
+    {
+      "id": "z_ferry.02",
+      "lang": "zh",
+      "scene": "z_ferry",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "带着没折起来的自行车上西泠渡，我该上楼还是下楼？",
+      "evidence": "z_ferry.a",
+      "snippet": "下层踏板",
+      "traps": {}
+    },
+    {
+      "id": "z_eval.06",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "missing",
+      "query": "砾石英文部分前十命中率有多高？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_eval.f": "scope"
+      }
+    },
+    {
+      "id": "e_index.01",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Halftone overall paper score aggregation",
+      "evidence": "e_index.b",
+      "snippet": "unweighted mean",
+      "traps": {
+        "e_index.c": "scope",
+        "e_index.d": "retired"
+      }
+    },
+    {
+      "id": "e_no_call.05",
+      "lang": "en",
+      "scene": "e_no_call",
+      "split": "primary",
+      "kind": "scope",
+      "query": "Which snapshot did Rivet use in actual production?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_no_call.b": "scope"
+      }
+    },
+    {
+      "id": "z_mosaic.02",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "穗谷的图上，一个格子的位置该取格心还是取角点？",
+      "evidence": "z_mosaic.a",
+      "snippet": "像元中心",
+      "traps": {
+        "z_mosaic.b": "rumor",
+        "z_mosaic.c": "subject"
+      }
+    },
+    {
+      "id": "z_audio.03",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "东湾可以听原声了，旧港现在是否也公开了原声？",
+      "evidence": "z_audio.b",
+      "snippet": "没有公开原声",
+      "traps": {
+        "z_audio.c": "rumor",
+        "z_audio.d": "subject"
+      }
+    },
+    {
+      "id": "e_seats.02",
+      "lang": "en",
+      "scene": "e_seats",
+      "split": "primary",
+      "kind": "condition",
+      "query": "I'm unloading gear at Finchley as an exhibitor. Which gate should I use?",
+      "evidence": "e_seats.a",
+      "snippet": "main gate",
+      "traps": {}
+    },
+    {
+      "id": "e_rehearsal.01",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Rook percussion entrance in rehearsal",
+      "evidence": "e_rehearsal.a",
+      "snippet": "return of the theme",
+      "traps": {
+        "e_rehearsal.b": "scope"
+      }
+    },
+    {
+      "id": "e_cart.01",
+      "lang": "en",
+      "scene": "e_cart",
+      "split": "primary",
+      "kind": "status",
+      "query": "Has Petrel announced a replacement deposit amount yet?",
+      "evidence": "e_cart.c",
+      "snippet": "No amount has been announced",
+      "traps": {}
+    },
+    {
+      "id": "e_shapes.07",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "missing",
+      "query": "Which optimizer generated Arco's final reconstruction?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "e_ceramics.01",
+      "lang": "en",
+      "scene": "e_ceramics",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Current Hearthstone mug maker's mark",
+      "evidence": "e_ceramics.a",
+      "snippet": "incised crescent",
+      "traps": {
+        "e_ceramics.b": "scope",
+        "e_ceramics.c": "retired"
+      }
+    },
+    {
+      "id": "e_docs.06",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "subject",
+      "query": "What does Quarry do to a plus sign in exported filenames?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_docs.d": "subject",
+        "e_docs.a": "scope"
+      }
+    },
+    {
+      "id": "z_baker.07",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "missing",
+      "query": "青桃买了多少盒杏仁酥？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "e_stream.04",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "condition",
+      "query": "What unit does Harbor Lab round anomalies to on the P14 screen?",
+      "evidence": "e_stream.c",
+      "snippet": "whole centimetres",
+      "traps": {}
+    },
+    {
+      "id": "z_baker.06",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "subject",
+      "query": "青藤那盒点心有几枚？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_baker.b": "subject",
+        "z_baker.e": "subject"
+      }
+    },
+    {
+      "id": "x_granite.03",
+      "lang": "en",
+      "scene": "x_granite",
+      "split": "cross",
+      "kind": "missing",
+      "query": "GranitePipe maximum incoming batch size?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "x_granite.a": "scope"
+      }
+    },
+    {
+      "id": "e_gradient.01",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Foxglove gradient normalization divisor",
+      "evidence": "e_gradient.a",
+      "snippet": "global count of valid tokens",
+      "traps": {
+        "e_gradient.b": "scope",
+        "e_gradient.c": "draft"
+      }
+    },
+    {
+      "id": "z_audio.06",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "subject",
+      "query": "东湾访谈转写时把人名换成了什么？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_audio.a": "subject"
+      }
+    },
+    {
+      "id": "e_index.06",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "Give the exact number of nonempty galleries that survived Halftone filtering.",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_index.e": "scope",
+        "e_index.f": "rumor"
+      }
+    },
+    {
+      "id": "e_stream.06",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "Which month did the signed P14 replacement order specify?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_stream.e": "draft"
+      }
+    },
+    {
+      "id": "e_stream.03",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "What is the smallest change preserved in the stored P14 readings, before screen rounding?",
+      "evidence": "e_stream.c",
+      "snippet": "millimetres",
+      "traps": {}
+    },
+    {
+      "id": "z_roll.01",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "version",
+      "query": "返照 4.10 公开安装包有没有通用字库",
+      "evidence": "z_roll.a",
+      "snippet": "附带通用字库",
+      "traps": {
+        "z_roll.b": "scope"
+      }
+    },
+    {
+      "id": "z_archive.03",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "如果有人恢复雨痕 v2.8 那份压缩包，之前扔掉的项目也会回来吗？",
+      "evidence": "z_archive.e",
+      "snippet": "不带回收站",
+      "traps": {
+        "z_archive.f": "subject"
+      }
+    },
+    {
+      "id": "e_shapes.02",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "direct",
+      "query": "What units does the Arco evaluator print for squared error?",
+      "evidence": "e_shapes.a",
+      "snippet": "square centimetres",
+      "traps": {
+        "e_shapes.b": "scope",
+        "e_shapes.c": "draft"
+      }
+    },
+    {
+      "id": "e_build.01",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "version",
+      "query": "Lantern build 310 Linux architecture",
+      "evidence": "e_build.a",
+      "snippet": "x86_64",
+      "traps": {
+        "e_build.b": "version",
+        "e_build.d": "draft"
+      }
+    },
+    {
+      "id": "e_formats.07",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "subject",
+      "query": "What is the switch for turning off source preservation in Finch Lite?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_formats.b": "subject"
+      }
+    },
+    {
+      "id": "e_stream.02",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "direct",
+      "query": "P41 local reference level at Harbor Lab",
+      "evidence": "e_stream.b",
+      "snippet": "2.3 metres",
+      "traps": {
+        "e_stream.a": "subject"
+      }
+    },
+    {
+      "id": "e_docs.03",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "Does today's Quarry XML export still remove the ampersand in a title, or how does it write it?",
+      "evidence": "e_docs.b",
+      "snippet": "escaped only in XML",
+      "traps": {
+        "e_docs.c": "retired"
+      }
+    },
+    {
+      "id": "z_replay.05",
+      "lang": "zh",
+      "scene": "z_replay",
+      "split": "primary",
+      "kind": "scope",
+      "query": "鹭羽导出的声音采样率是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_replay.e": "scope"
+      }
+    },
+    {
+      "id": "z_replay.03",
+      "lang": "zh",
+      "scene": "z_replay",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "鹭羽合成一条声轨时两路的配比怎么取？",
+      "evidence": "z_replay.c",
+      "snippet": "等权混合",
+      "traps": {
+        "z_replay.a": "scope"
+      }
+    },
+    {
+      "id": "z_mosaic.05",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "穗谷区补采的实飞高度多少米？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_mosaic.e": "rumor",
+        "z_mosaic.f": "subject"
+      }
+    },
+    {
+      "id": "e_survey.04",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "How many people actually took part in Juniper interviews?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_survey.b": "scope",
+        "e_survey.c": "draft",
+        "e_survey.f": "subject"
+      }
+    },
+    {
+      "id": "e_rehearsal.05",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "How many rehearsals per week has Rook committed to?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_rehearsal.f": "draft"
+      }
+    },
+    {
+      "id": "z_eval.04",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "投稿说收了两千题，砾石复核后实际能算分的有几道？",
+      "evidence": "z_eval.d",
+      "snippet": "一千六百道",
+      "traps": {
+        "z_eval.e": "scope"
+      }
+    },
+    {
+      "id": "e_query.01",
+      "lang": "en",
+      "scene": "e_query",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Oriel include_null=false effect",
+      "evidence": "e_query.a",
+      "snippet": "suppresses missing fields",
+      "traps": {
+        "e_query.b": "scope"
+      }
+    },
+    {
+      "id": "z_archive.07",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "wrong_version",
+      "query": "雨痕 v2.6 的 Windows 导出文件以什么换行？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_archive.a": "version",
+        "z_archive.b": "version",
+        "z_archive.d": "scope"
+      }
+    },
+    {
+      "id": "z_tree.06",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "missing",
+      "query": "砚台收藏夹能装多少个条目？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_baker.01",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "direct",
+      "query": "青陶原单什么馅",
+      "evidence": "z_baker.a",
+      "snippet": "柠檬馅",
+      "traps": {
+        "z_baker.e": "subject"
+      }
+    },
+    {
+      "id": "z_hydra.04",
+      "lang": "zh",
+      "scene": "z_hydra",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "暖池传感器定下来的偏置是多少毫米？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_hydra.c": "subject",
+        "z_hydra.d": "draft"
+      }
+    },
+    {
+      "id": "z_hydra.05",
+      "lang": "zh",
+      "scene": "z_hydra",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "暖池测试包对应的现场人工尺读数是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_hydra.e": "scope"
+      }
+    },
+    {
+      "id": "e_rank.03",
+      "lang": "en",
+      "scene": "e_rank",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Comet production median hot lookup time",
+      "evidence": "e_rank.e",
+      "snippet": "3 ms",
+      "traps": {
+        "e_rank.d": "scope"
+      }
+    },
+    {
+      "id": "z_ferry.05",
+      "lang": "zh",
+      "scene": "z_ferry",
+      "split": "primary",
+      "kind": "missing",
+      "query": "周末西泠渡划艇课的教练姓什么？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_negative.01",
+      "lang": "zh",
+      "scene": "z_negative",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "芦花图里的误差棒是标准误吗，还是什么？",
+      "evidence": "z_negative.a",
+      "snippet": "样本标准差",
+      "traps": {
+        "z_negative.b": "draft"
+      }
+    },
+    {
+      "id": "e_build.02",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "version",
+      "query": "Does Lantern build 301 run on Linux arm64?",
+      "evidence": "e_build.b",
+      "snippet": "arm64",
+      "traps": {
+        "e_build.a": "version"
+      }
+    },
+    {
+      "id": "x_orchard.01",
+      "lang": "zh",
+      "scene": "x_orchard",
+      "split": "cross",
+      "kind": "direct",
+      "query": "OrchardView 统计文件的格式",
+      "evidence": "x_orchard.a",
+      "snippet": "JSON Lines",
+      "traps": {
+        "x_orchard.b": "scope"
+      }
+    },
+    {
+      "id": "e_gradient.04",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Foxglove workers per host",
+      "evidence": "e_gradient.d",
+      "snippet": "two per host",
+      "traps": {
+        "e_gradient.e": "subject"
+      }
+    },
+    {
+      "id": "e_cart.05",
+      "lang": "en",
+      "scene": "e_cart",
+      "split": "primary",
+      "kind": "scope",
+      "query": "How much does it cost to cancel a packed Petrel order?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_cart.d": "scope",
+        "e_cart.c": "scope"
+      }
+    },
+    {
+      "id": "e_handoff.06",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "subject",
+      "query": "Which crew is required to witness a South Hall handoff?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_handoff.c": "subject"
+      }
+    },
+    {
+      "id": "z_timetable.03",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "condition",
+      "query": "晴台高架班车哪一趟得绕到辅路走？",
+      "evidence": "z_timetable.a",
+      "snippet": "晚间末班",
+      "traps": {}
+    },
+    {
+      "id": "z_baker.05",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "青陶客户最终确认送到哪个房间？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_baker.c": "subject",
+        "z_baker.d": "rumor"
+      }
+    },
+    {
+      "id": "z_ferry.04",
+      "lang": "zh",
+      "scene": "z_ferry",
+      "split": "primary",
+      "kind": "retired",
+      "query": "现在西泠渡免费短驳首班车几点发？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_ferry.c": "retired",
+        "z_ferry.d": "subject"
+      }
+    },
+    {
+      "id": "z_deploy.06",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "织锦 draft.flushed 上线的确定版本号",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_deploy.c": "draft"
+      }
+    },
+    {
+      "id": "x_orchard.04",
+      "lang": "zh",
+      "scene": "x_orchard",
+      "split": "cross",
+      "kind": "missing",
+      "query": "OrchardView 地图预览宽度有多少像素？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "x_orchard.b": "scope"
+      }
+    },
+    {
+      "id": "e_handoff.03",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Where should a visitor to North Hall look for the cases now on view?",
+      "evidence": "e_handoff.e",
+      "snippet": "east stairwell",
+      "traps": {}
+    },
+    {
+      "id": "e_index.04",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "historical",
+      "query": "How did the withdrawn Halftone spreadsheet group matches?",
+      "evidence": "e_index.d",
+      "snippet": "pooled all matches",
+      "traps": {
+        "e_index.b": "era"
+      }
+    },
+    {
+      "id": "z_tree.02",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "砚台文章还没分到号，会在树里排到什么位置？",
+      "evidence": "z_tree.a",
+      "snippet": "组末",
+      "traps": {
+        "z_tree.b": "scope",
+        "z_tree.d": "scope"
+      }
+    },
+    {
+      "id": "e_rank.05",
+      "lang": "en",
+      "scene": "e_rank",
+      "split": "primary",
+      "kind": "scope",
+      "query": "What is the measured production median latency of cold lookups in Comet Cache?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_rank.d": "scope",
+        "e_rank.e": "scope"
+      }
+    },
+    {
+      "id": "z_audio.07",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "missing",
+      "query": "旧港访谈录音每段平均多长？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "e_shapes.05",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "retired",
+      "query": "What RMSE value is published in the current Arco leaderboard column?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_shapes.c": "retired",
+        "e_shapes.a": "scope"
+      }
+    },
+    {
+      "id": "e_docs.02",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Can a record ID in Quarry keep its literal plus sign?",
+      "evidence": "e_docs.a",
+      "snippet": "keeps it unchanged",
+      "traps": {
+        "e_docs.d": "subject"
+      }
+    },
+    {
+      "id": "z_hold.05",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "direct",
+      "query": "车间单包读取最多多久",
+      "evidence": "z_hold.b",
+      "snippet": "九十秒",
+      "traps": {
+        "z_hold.a": "scope"
+      }
+    },
+    {
+      "id": "x_granite.01",
+      "lang": "en",
+      "scene": "x_granite",
+      "split": "cross",
+      "kind": "rewrite",
+      "query": "In GranitePipe, what happens to an incoming batch if the column count is wrong?",
+      "evidence": "x_granite.a",
+      "snippet": "整批退回",
+      "traps": {
+        "x_granite.b": "scope"
+      }
+    },
+    {
+      "id": "e_survey.03",
+      "lang": "en",
+      "scene": "e_survey",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Juniper mailing list size",
+      "evidence": "e_survey.b",
+      "snippet": "67 addresses",
+      "traps": {
+        "e_survey.c": "scope"
+      }
+    },
+    {
+      "id": "z_publish.02",
+      "lang": "zh",
+      "scene": "z_publish",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "草场原始轨迹哪天开放下载？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_publish.b": "scope",
+        "z_publish.c": "rumor"
+      }
+    },
+    {
+      "id": "z_archive.05",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "雨痕 v2.9 正式发布后究竟能选哪几种行尾？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_archive.c": "draft",
+        "z_archive.b": "version"
+      }
+    },
+    {
+      "id": "z_hold.02",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "测温漂时设备刚上电，等几分钟才能抓第一包？",
+      "evidence": "z_hold.a",
+      "snippet": "七分钟",
+      "traps": {
+        "z_hold.c": "retired",
+        "z_hold.b": "scope",
+        "z_hold.d": "scope"
+      }
+    },
+    {
+      "id": "z_publish.01",
+      "lang": "zh",
+      "scene": "z_publish",
+      "split": "primary",
+      "kind": "status",
+      "query": "草场数据集的原始轨迹公开时间公布了吗？",
+      "evidence": "z_publish.a",
+      "snippet": "公开下载时间目前没有公布",
+      "traps": {
+        "z_publish.b": "scope",
+        "z_publish.c": "rumor"
+      }
+    },
+    {
+      "id": "e_stream.07",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "subject",
+      "query": "P41 raw archive precision at Harbor Lab?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_stream.c": "subject"
+      }
+    },
+    {
+      "id": "e_handoff.02",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "direct",
+      "query": "South Hall shelf delivery day",
+      "evidence": "e_handoff.b",
+      "snippet": "Friday",
+      "traps": {
+        "e_handoff.d": "subject"
+      }
+    },
+    {
+      "id": "e_cart.02",
+      "lang": "en",
+      "scene": "e_cart",
+      "split": "primary",
+      "kind": "retired",
+      "query": "What dollar amount should I budget for a Petrel deposit today?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_cart.c": "retired",
+        "e_cart.d": "scope"
+      }
+    },
+    {
+      "id": "e_formats.03",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "condition",
+      "query": "I need Pilot Finch writer R6a to stop keeping a copy. Which box do I clear?",
+      "evidence": "e_formats.b",
+      "snippet": "Preserve source",
+      "traps": {}
+    },
+    {
+      "id": "e_stream.01",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Harbor Lab P14 anomaly reference height",
+      "evidence": "e_stream.a",
+      "snippet": "1.8 metre",
+      "traps": {
+        "e_stream.b": "subject"
+      }
+    },
+    {
+      "id": "z_hydra.02",
+      "lang": "zh",
+      "scene": "z_hydra",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "暖池那只探头，是先把数取整还是先去掉偏差？",
+      "evidence": "z_hydra.a",
+      "snippet": "先扣去固定偏置",
+      "traps": {}
+    },
+    {
+      "id": "z_timetable.02",
+      "lang": "zh",
+      "scene": "z_timetable",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "想星期天在晴台坐高架班车去市里，能坐到吗？",
+      "evidence": "z_timetable.b",
+      "snippet": "周日停运",
+      "traps": {}
+    },
+    {
+      "id": "z_hydra.06",
+      "lang": "zh",
+      "scene": "z_hydra",
+      "split": "primary",
+      "kind": "scope",
+      "query": "暖池水位看板多久刷新一次？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_hydra.b": "scope"
+      }
+    },
+    {
+      "id": "e_gradient.07",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "How many valid tokens went into the last Foxglove update?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_gradient.b": "scope",
+        "e_gradient.d": "scope"
+      }
+    },
+    {
+      "id": "z_roll.06",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "wrong_version",
+      "query": "返照 4.9 正式升级如何处理个人书架？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_roll.d": "version",
+        "z_roll.f": "scope"
+      }
+    },
+    {
+      "id": "e_stream.05",
+      "lang": "en",
+      "scene": "e_stream",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "What was the confirmed root cause of the Harbor Lab P14 outage?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_stream.d": "rumor"
+      }
+    },
+    {
+      "id": "z_deploy.07",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "scope",
+      "query": "覆盖整个草稿时织锦 PUT /draft 成功返回的状态码是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_deploy.a": "scope",
+        "z_deploy.d": "scope"
+      }
+    },
+    {
+      "id": "z_graph.06",
+      "lang": "zh",
+      "scene": "z_graph",
+      "split": "primary",
+      "kind": "subject",
+      "query": "溪石图清理掉了多少个自环？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_graph.c": "subject"
+      }
+    },
+    {
+      "id": "z_archive.02",
+      "lang": "zh",
+      "scene": "z_archive",
+      "split": "primary",
+      "kind": "condition",
+      "query": "在 Windows 用雨痕 v2.8 写出来的行尾是什么？",
+      "evidence": "z_archive.b",
+      "snippet": "所有平台都写 LF",
+      "traps": {
+        "z_archive.a": "version",
+        "z_archive.d": "scope",
+        "z_archive.c": "draft"
+      }
+    },
+    {
+      "id": "e_routing.04",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "Can I rely on Silver Maple events arriving exactly once, or was that forum post wrong?",
+      "evidence": "e_routing.a",
+      "snippet": "at-least-once",
+      "traps": {
+        "e_routing.b": "rumor"
+      }
+    },
+    {
+      "id": "e_no_call.01",
+      "lang": "en",
+      "scene": "e_no_call",
+      "split": "primary",
+      "kind": "status",
+      "query": "Did the latest Rivet review actually book a production slot?",
+      "evidence": "e_no_call.a",
+      "snippet": "no production slot is reserved",
+      "traps": {
+        "e_no_call.c": "retired"
+      }
+    },
+    {
+      "id": "e_rehearsal.07",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "subject",
+      "query": "How are players seated at Rock ensemble rehearsals?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_rehearsal.c": "subject"
+      }
+    },
+    {
+      "id": "z_deploy.01",
+      "lang": "zh",
+      "scene": "z_deploy",
+      "split": "primary",
+      "kind": "direct",
+      "query": "织锦 PATCH /draft 的 202 代表什么",
+      "evidence": "z_deploy.a",
+      "snippet": "表示接收",
+      "traps": {
+        "z_deploy.b": "scope",
+        "z_deploy.d": "scope"
+      }
+    },
+    {
+      "id": "e_gradient.03",
+      "lang": "en",
+      "scene": "e_gradient",
+      "split": "primary",
+      "kind": "corrected",
+      "query": "Did Foxglove actually switch to dividing by the worker count? What got used?",
+      "evidence": "e_gradient.a",
+      "snippet": "global count of valid tokens",
+      "traps": {
+        "e_gradient.c": "draft",
+        "e_gradient.d": "scope"
+      }
+    },
+    {
+      "id": "z_tree.03",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "condition",
+      "query": "砚台搜索里两篇标题命中词数一样，接下来比什么？",
+      "evidence": "z_tree.b",
+      "snippet": "比较编号",
+      "traps": {
+        "z_tree.a": "scope",
+        "z_tree.d": "scope"
+      }
+    },
+    {
+      "id": "z_publish.03",
+      "lang": "zh",
+      "scene": "z_publish",
+      "split": "primary",
+      "kind": "direct",
+      "query": "草场内测签收日",
+      "evidence": "z_publish.b",
+      "snippet": "五月十二日",
+      "traps": {
+        "z_publish.c": "scope"
+      }
+    },
+    {
+      "id": "z_audio.02",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "direct",
+      "query": "旧港公开访谈稿引用时标什么",
+      "evidence": "z_audio.b",
+      "snippet": "只标段号",
+      "traps": {
+        "z_audio.d": "subject",
+        "z_audio.e": "scope"
+      }
+    },
+    {
+      "id": "z_replay.04",
+      "lang": "zh",
+      "scene": "z_replay",
+      "split": "primary",
+      "kind": "retired",
+      "query": "鹭羽当前交付的背景声加了几分贝？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_replay.d": "retired"
+      }
+    },
+    {
+      "id": "z_audio.04",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "direct",
+      "query": "东湾引用音频需要写哪些时间信息",
+      "evidence": "z_audio.d",
+      "snippet": "起止秒数",
+      "traps": {
+        "z_audio.b": "subject"
+      }
+    },
+    {
+      "id": "z_editor.06",
+      "lang": "zh",
+      "scene": "z_editor",
+      "split": "primary",
+      "kind": "missing",
+      "query": "杏林手册规定至少引用几篇文献？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_editor.c": "scope"
+      }
+    },
+    {
+      "id": "z_replay.01",
+      "lang": "zh",
+      "scene": "z_replay",
+      "split": "primary",
+      "kind": "direct",
+      "query": "鹭羽双声道旁白在哪边",
+      "evidence": "z_replay.a",
+      "snippet": "左边",
+      "traps": {
+        "z_replay.b": "retired"
+      }
+    },
+    {
+      "id": "z_editor.05",
+      "lang": "zh",
+      "scene": "z_editor",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "杏林手册最终确定采用哪种统一缩写索引方案？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_editor.b": "draft"
+      }
+    },
+    {
+      "id": "z_audio.01",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "旧港那批口述材料里，本人名字是怎么藏起来的？",
+      "evidence": "z_audio.a",
+      "snippet": "角色编号",
+      "traps": {}
+    },
+    {
+      "id": "e_shapes.04",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Can I turn Arco figure meshes directly into a score with the renderer?",
+      "evidence": "e_shapes.b",
+      "snippet": "cannot produce benchmark scores",
+      "traps": {
+        "e_shapes.a": "scope"
+      }
+    },
+    {
+      "id": "e_ceramics.04",
+      "lang": "en",
+      "scene": "e_ceramics",
+      "split": "primary",
+      "kind": "historical",
+      "query": "What did the pilot batch of Hearthstone mugs have inside the base?",
+      "evidence": "e_ceramics.c",
+      "snippet": "blue dot",
+      "traps": {
+        "e_ceramics.a": "era"
+      }
+    },
+    {
+      "id": "e_build.05",
+      "lang": "en",
+      "scene": "e_build",
+      "split": "primary",
+      "kind": "wrong_version",
+      "query": "How long does Lantern build 301 keep sample downloads?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_build.f": "version"
+      }
+    },
+    {
+      "id": "e_formats.04",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Pilot Finch test harness error position units",
+      "evidence": "e_formats.c",
+      "snippet": "lines",
+      "traps": {
+        "e_formats.a": "scope"
+      }
+    },
+    {
+      "id": "e_rank.01",
+      "lang": "en",
+      "scene": "e_rank",
+      "split": "primary",
+      "kind": "condition",
+      "query": "Does a Comet Cache hit in cold storage count as a miss for the official metric?",
+      "evidence": "e_rank.a",
+      "snippet": "A hot-tier miss alone does not count",
+      "traps": {
+        "e_rank.b": "scope",
+        "e_rank.c": "retired"
+      }
+    },
+    {
+      "id": "e_rank.04",
+      "lang": "en",
+      "scene": "e_rank",
+      "split": "primary",
+      "kind": "retired",
+      "query": "How much does a Comet Cache miss cost under the current billing guide?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_rank.c": "retired"
+      }
+    },
+    {
+      "id": "e_seats.04",
+      "lang": "en",
+      "scene": "e_seats",
+      "split": "primary",
+      "kind": "retired",
+      "query": "Where can I catch the current Finchley workshop shuttle at the station?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_seats.b": "retired"
+      }
+    },
+    {
+      "id": "z_eval.03",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "direct",
+      "query": "砾石最终有效题量",
+      "evidence": "z_eval.d",
+      "snippet": "一千六百道",
+      "traps": {
+        "z_eval.e": "scope"
+      }
+    },
+    {
+      "id": "e_seats.05",
+      "lang": "en",
+      "scene": "e_seats",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "What is the confirmed charge for one extra extension cord at Finchley?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_seats.e": "rumor",
+        "e_seats.c": "scope"
+      }
+    },
+    {
+      "id": "e_rank.02",
+      "lang": "en",
+      "scene": "e_rank",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Why can the local Comet debug view still show a miss after cold storage returns the item?",
+      "evidence": "e_rank.b",
+      "snippet": "shows hot-tier misses",
+      "traps": {
+        "e_rank.a": "scope"
+      }
+    },
+    {
+      "id": "e_handoff.05",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "retired",
+      "query": "When were the shelves actually signed for in North Hall?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_handoff.d": "retired",
+        "e_handoff.b": "subject",
+        "e_handoff.a": "scope"
+      }
+    },
+    {
+      "id": "e_query.03",
+      "lang": "en",
+      "scene": "e_query",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Why might there be no page cursor property at all in my Oriel response?",
+      "evidence": "e_query.c",
+      "snippet": "API can omit",
+      "traps": {
+        "e_query.b": "scope"
+      }
+    },
+    {
+      "id": "z_eval.05",
+      "lang": "zh",
+      "scene": "z_eval",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "砾石赛冠军的官方分数是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_eval.c": "rumor",
+        "z_eval.f": "scope"
+      }
+    },
+    {
+      "id": "e_index.05",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "How many empty Halftone galleries did the authors actually verify?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_index.f": "rumor",
+        "e_index.e": "scope"
+      }
+    },
+    {
+      "id": "e_routing.03",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Silver Maple duplicate downloads check",
+      "evidence": "e_routing.c",
+      "snippet": "file digest",
+      "traps": {
+        "e_routing.a": "scope"
+      }
+    },
+    {
+      "id": "z_ferry.01",
+      "lang": "zh",
+      "scene": "z_ferry",
+      "split": "primary",
+      "kind": "direct",
+      "query": "西泠渡推婴儿车走哪层",
+      "evidence": "z_ferry.a",
+      "snippet": "上层连廊",
+      "traps": {}
+    },
+    {
+      "id": "z_editor.04",
+      "lang": "zh",
+      "scene": "z_editor",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "杏林手册最后定的是脚注还是尾注？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_editor.d": "draft",
+        "z_editor.e": "subject"
+      }
+    },
+    {
+      "id": "e_handoff.07",
+      "lang": "en",
+      "scene": "e_handoff",
+      "split": "primary",
+      "kind": "missing",
+      "query": "What did it cost to install the North Hall display cases?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_audio.05",
+      "lang": "zh",
+      "scene": "z_audio",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "旧港原声确定哪天开放下载？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_audio.c": "rumor"
+      }
+    },
+    {
+      "id": "e_shapes.06",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "scope",
+      "query": "How many points did the evaluator use for the illustrated Arco scene?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_shapes.e": "scope"
+      }
+    },
+    {
+      "id": "z_hold.03",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "condition",
+      "query": "机器还热着，温漂复测还要停下来等吗？",
+      "evidence": "z_hold.a",
+      "snippet": "热机复测没有等待步骤",
+      "traps": {
+        "z_hold.c": "retired",
+        "z_hold.d": "scope"
+      }
+    },
+    {
+      "id": "z_negative.04",
+      "lang": "zh",
+      "scene": "z_negative",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "芦花复测的 p 值具体是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_negative.c": "scope"
+      }
+    },
+    {
+      "id": "z_mosaic.01",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "direct",
+      "query": "穗谷正射底图坐标锚点",
+      "evidence": "z_mosaic.a",
+      "snippet": "像元中心",
+      "traps": {
+        "z_mosaic.b": "rumor",
+        "z_mosaic.c": "subject"
+      }
+    },
+    {
+      "id": "z_roll.05",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "wrong_version",
+      "query": "返照 4.11 最终发布包删掉了哪款字体？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_roll.c": "retired",
+        "z_roll.a": "version",
+        "z_roll.b": "version"
+      }
+    },
+    {
+      "id": "e_cart.06",
+      "lang": "en",
+      "scene": "e_cart",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Can I bill from the Petrel tablet sandbox?",
+      "evidence": "e_cart.a",
+      "snippet": "not billed",
+      "traps": {
+        "e_cart.b": "scope"
+      }
+    },
+    {
+      "id": "e_shapes.03",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Does a scene full of points get more say in the final Arco number than a sparse one?",
+      "evidence": "e_shapes.d",
+      "snippet": "equal weight",
+      "traps": {}
+    },
+    {
+      "id": "e_formats.01",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "version",
+      "query": "Pilot Finch R6 reader offsets",
+      "evidence": "e_formats.a",
+      "snippet": "bytes",
+      "traps": {
+        "e_formats.c": "scope",
+        "e_formats.e": "subject"
+      }
+    },
+    {
+      "id": "e_seats.03",
+      "lang": "en",
+      "scene": "e_seats",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Do I have to put in a separate request for more power leads at Finchley?",
+      "evidence": "e_seats.c",
+      "snippet": "must be reserved separately",
+      "traps": {}
+    },
+    {
+      "id": "e_formats.05",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "What offset unit was finally standardized for Pilot Finch R7?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_formats.d": "draft",
+        "e_formats.a": "version"
+      }
+    },
+    {
+      "id": "z_graph.05",
+      "lang": "zh",
+      "scene": "z_graph",
+      "split": "primary",
+      "kind": "missing",
+      "query": "鹅卵图中间权重文件要求保存多少天？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "e_rehearsal.02",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Should the brass players play the opening at Rook practice?",
+      "evidence": "e_rehearsal.a",
+      "snippet": "without brass",
+      "traps": {
+        "e_rehearsal.b": "scope"
+      }
+    },
+    {
+      "id": "e_no_call.03",
+      "lang": "en",
+      "scene": "e_no_call",
+      "split": "primary",
+      "kind": "historical",
+      "query": "Which Rivet production slot was withdrawn?",
+      "evidence": "e_no_call.c",
+      "snippet": "Tuesday afternoon",
+      "traps": {
+        "e_no_call.a": "era"
+      }
+    },
+    {
+      "id": "e_query.05",
+      "lang": "en",
+      "scene": "e_query",
+      "split": "primary",
+      "kind": "unsupported",
+      "query": "What is the default number of rows per Oriel API page?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_query.d": "scope",
+        "e_query.e": "scope"
+      }
+    },
+    {
+      "id": "z_tree.01",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "direct",
+      "query": "砚台文档树怎么分组",
+      "evidence": "z_tree.a",
+      "snippet": "按语言分组",
+      "traps": {
+        "z_tree.b": "scope",
+        "z_tree.d": "scope"
+      }
+    },
+    {
+      "id": "z_tree.05",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "tentative",
+      "query": "砚台下次重建搜索索引的确定时间？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_tree.c": "draft"
+      }
+    },
+    {
+      "id": "z_hold.01",
+      "lang": "zh",
+      "scene": "z_hold",
+      "split": "primary",
+      "kind": "direct",
+      "query": "温漂冷启动静置多久",
+      "evidence": "z_hold.a",
+      "snippet": "七分钟",
+      "traps": {
+        "z_hold.b": "scope",
+        "z_hold.c": "retired",
+        "z_hold.d": "scope"
+      }
+    },
+    {
+      "id": "e_ceramics.02",
+      "lang": "en",
+      "scene": "e_ceramics",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "To check a Hearthstone mug that's on sale today, where on the cup should I look for its symbol?",
+      "evidence": "e_ceramics.a",
+      "snippet": "under the handle",
+      "traps": {
+        "e_ceramics.c": "retired"
+      }
+    },
+    {
+      "id": "z_mosaic.06",
+      "lang": "zh",
+      "scene": "z_mosaic",
+      "split": "primary",
+      "kind": "missing",
+      "query": "穗谷区底图的水平分辨率是多少？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {}
+    },
+    {
+      "id": "z_editor.02",
+      "lang": "zh",
+      "scene": "z_editor",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "杏林手册里第二次引同一篇，给它新号码吗？",
+      "evidence": "z_editor.c",
+      "snippet": "沿用原编号",
+      "traps": {
+        "z_editor.e": "subject"
+      }
+    },
+    {
+      "id": "e_rehearsal.06",
+      "lang": "en",
+      "scene": "e_rehearsal",
+      "split": "primary",
+      "kind": "retired",
+      "query": "What's behind the conductor in Rook's current room?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_rehearsal.e": "retired"
+      }
+    },
+    {
+      "id": "e_index.03",
+      "lang": "en",
+      "scene": "e_index",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "Does a Halftone search get to retrieve the exact frame that was used to ask the question?",
+      "evidence": "e_index.a",
+      "snippet": "never competes against its own source frame",
+      "traps": {
+        "e_index.d": "retired"
+      }
+    },
+    {
+      "id": "z_graph.04",
+      "lang": "zh",
+      "scene": "z_graph",
+      "split": "primary",
+      "kind": "rumor",
+      "query": "鹅卵图未经清理一共有几条边？",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "z_graph.d": "rumor",
+        "z_graph.e": "subject",
+        "z_graph.c": "scope"
+      }
+    },
+    {
+      "id": "z_editor.03",
+      "lang": "zh",
+      "scene": "z_editor",
+      "split": "primary",
+      "kind": "condition",
+      "query": "杏林那本手册的图里放了缩略词，在哪儿解释？",
+      "evidence": "z_editor.a",
+      "snippet": "各自图注",
+      "traps": {
+        "z_editor.b": "draft"
+      }
+    },
+    {
+      "id": "z_negative.03",
+      "lang": "zh",
+      "scene": "z_negative",
+      "split": "primary",
+      "kind": "direct",
+      "query": "芦花测试集混入了训练数据吗？",
+      "evidence": "z_negative.d",
+      "snippet": "测试池排除了训练样本",
+      "traps": {}
+    },
+    {
+      "id": "e_routing.07",
+      "lang": "en",
+      "scene": "e_routing",
+      "split": "primary",
+      "kind": "subject",
+      "query": "Is there a published retention period in days for Silver Maple receipt hashes?",
+      "evidence": null,
+      "snippet": null,
+      "traps": {
+        "e_routing.e": "subject"
+      }
+    },
+    {
+      "id": "z_baker.02",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "rewrite",
+      "query": "青陶后来又要的那批，每只礼盒放几个？",
+      "evidence": "z_baker.b",
+      "snippet": "四枚一盒",
+      "traps": {
+        "z_baker.e": "subject"
+      }
+    },
+    {
+      "id": "e_docs.01",
+      "lang": "en",
+      "scene": "e_docs",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Quarry search term plus sign handling",
+      "evidence": "e_docs.a",
+      "snippet": "as a space",
+      "traps": {
+        "e_docs.d": "subject"
+      }
+    },
+    {
+      "id": "z_hydra.01",
+      "lang": "zh",
+      "scene": "z_hydra",
+      "split": "primary",
+      "kind": "direct",
+      "query": "暖池上报水深字段名",
+      "evidence": "z_hydra.a",
+      "snippet": "depth_mm",
+      "traps": {
+        "z_hydra.b": "scope"
+      }
+    },
+    {
+      "id": "z_roll.04",
+      "lang": "zh",
+      "scene": "z_roll",
+      "split": "primary",
+      "kind": "direct",
+      "query": "返照 4.10 正式升级后工具栏还保持原样吗",
+      "evidence": "z_roll.d",
+      "snippet": "重置工具栏布局",
+      "traps": {
+        "z_roll.e": "scope",
+        "z_roll.f": "scope"
+      }
+    },
+    {
+      "id": "e_shapes.01",
+      "lang": "en",
+      "scene": "e_shapes",
+      "split": "primary",
+      "kind": "direct",
+      "query": "Arco input coordinate unit",
+      "evidence": "e_shapes.a",
+      "snippet": "metres",
+      "traps": {
+        "e_shapes.b": "scope"
+      }
+    },
+    {
+      "id": "e_formats.02",
+      "lang": "en",
+      "scene": "e_formats",
+      "split": "primary",
+      "kind": "version",
+      "query": "Pilot Finch R6a reader offset units?",
+      "evidence": "e_formats.a",
+      "snippet": "UTF-16 code units",
+      "traps": {
+        "e_formats.c": "scope",
+        "e_formats.e": "subject"
+      }
+    },
+    {
+      "id": "z_baker.03",
+      "lang": "zh",
+      "scene": "z_baker",
+      "split": "primary",
+      "kind": "direct",
+      "query": "青藤点心签收地点",
+      "evidence": "z_baker.c",
+      "snippet": "南楼茶水间",
+      "traps": {
+        "z_baker.d": "rumor"
+      }
+    },
+    {
+      "id": "z_tree.04",
+      "lang": "zh",
+      "scene": "z_tree",
+      "split": "primary",
+      "kind": "direct",
+      "query": "砚台父目录能收藏吗",
+      "evidence": "z_tree.e",
+      "snippet": "父目录不显示收藏按钮",
+      "traps": {}
+    }
+  ]
+}

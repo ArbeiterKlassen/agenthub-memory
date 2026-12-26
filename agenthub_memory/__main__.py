@@ -73,7 +73,7 @@ def main():
     snapshot.add_argument("--destination", type=Path, help="restore only, new offline directory")
     snapshot.add_argument("--digest", help="verified SHA-256 of manifest, required for restore")
     sub.add_parser("owner", help="local review via UTF-8 JSON on stdin",
-                   description="Owner only. op: spaces, list, events, history, resolve, preview or transfer. "
+                   description="Owner only. op: spaces, list, events, history, resolve, adjudicate, preview or transfer. "
                    "No automatic publication or cloud permissions.")
     vault = sub.add_parser("vault", help="environment-local project memory, JSON via stdin",
         description="Local environment / current project only. Run init from the project root once.",

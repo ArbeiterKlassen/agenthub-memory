@@ -6,7 +6,14 @@
 
 ## 用临时数据自检
 
-1.4.0 新增本地可选的[历史检索](docs/history.md)和[多语言词表](docs/multilingual.md)。可用[分阶段回归](docs/longitudinal.md)比较旧事实召回、版本混淆和无答案误召回。
+1.5.0 新增[离线跨语言检索](docs/polyglot.md)和可选的[问题与候选联合打分](docs/pairwise.md)。开启 [`--grounded`](docs/grounding.md) 后，检索会检查未确认的答案、错误版本和同名异值。普通检索配置保持原样。
+
+| 你遇到的情况 | 先试什么 |
+|---|---|
+| 记得原词，想找旧资料 | [历史检索](docs/history.md)和[分阶段回归](docs/longitudinal.md) |
+| 笔记和问题使用不同语言 | [多语言词表](docs/multilingual.md)或本地多语言编码器 |
+| 把未定方案当成结论 | 开启证据筛选，按需加 `explain = true` 查看原因 |
+| 想知道筛选会漏掉多少答案 | 在临时库跑[230 问合成评测](docs/evidence_suite.md)，用[离线对照页](docs/evaluation.html)比较首位命中、空返回和干扰项 |
 
 1.3.0 新增可选的[证据筛选与冲突裁决](docs/grounding.md)。原有调用保留默认召回方式。搭配本地语义模型时，可以[限制向量缓存并检查自定义编码器](docs/encoders.md)。
 

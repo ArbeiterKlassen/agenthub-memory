@@ -22,7 +22,13 @@ PUBLIC_FILES = {"README.md", "LICENSE", "scripts/release_check.py", "docs/index.
 HOLDOUT = "tests/fixtures/retrieval_holdout.json"
 PROJECT_FILES = {
     "agent-plugin-check": {"CONTRIBUTING.md"},
-    "agenthub-memory": {"run.py", HOLDOUT, "tests/fixtures/grounding_holdout.json"},
+    "agenthub-memory": {
+        "run.py",
+        HOLDOUT,
+        "tests/fixtures/grounding_holdout.json",
+        "tests/fixtures/evidence_suite.json",
+        "docs/evaluation.html",
+    },
 }
 EXTENSIONS = (".py", ".md", ".html", ".js", ".mjs", ".css", ".toml", ".typed")
 LIMIT = 2 * 1024 * 1024
@@ -104,7 +110,13 @@ def inventory(root: Path) -> tuple[str, str, dict[str, bytes]]:
     module = MODULES[name]
     for line in files["MANIFEST.in"].decode().splitlines():
         line = line.strip()
-        if not line or line.startswith("#") or line == "prune tests":
+        if line == "prune tests":
+            require(
+                not any(n.startswith("tests/") for n in files),
+                "put prune tests before every explicit test include",
+            )
+            continue
+        if not line or line.startswith("#"):
             continue
         command, *entries = line.split()
         require(command == "include" and entries, "use explicit includes only")

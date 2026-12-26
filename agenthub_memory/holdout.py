@@ -13,7 +13,7 @@ from .evaluate import CASES, NEGATIVES, _publish
 from .grounding import select
 from .pool import Pool
 from .ranking import RetrievalPolicy
-from .semantic import FILES, Hybrid
+from .semantic import Hybrid
 
 
 def measure(recall, questions):
@@ -60,10 +60,22 @@ def compare(fixture, policy, *, encoder=None):
         start = perf_counter()
         hybrid.recall(entries[0]["exact"], 3)
         warmup = round((perf_counter() - start) * 1000, 2)
+        settings = asdict(policy)
+        # A manifest path names the operator's machine. The active encoder's
+        # verified filenames and digests identify the actual artifacts.
+        if settings["encoder_manifest"] is not None:
+            settings["encoder_manifest"] = "configured"
+        identity = "custom"
+        if encoder is None:
+            model = hybrid.encoder.profile
+            identity = {
+                model.model: model.model_sha256.lower(),
+                model.tokenizer: model.tokenizer_sha256.lower(),
+            }
         return {
             "fixture": source,
-            "policy": asdict(policy),
-            "encoder": FILES if encoder is None else "custom",
+            "policy": settings,
+            "encoder": identity,
             "hybrid_warmup_ms": warmup,
             "lexical": measure(pool.recall, questions),
             "hybrid": measure(hybrid.recall, questions),

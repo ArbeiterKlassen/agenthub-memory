@@ -6,7 +6,7 @@ from . import policy
 from .pool import connect
 
 
-def refresh(pool, rows, *, shared_only=False):
+def refresh(pool, rows, *, shared_only=False, include_confidence=False):
     """Keep order and never upgrade a private or stale candidate to another scope."""
     pool.require_local()
     scopes = {"project" if pool.project_scope else "shared": "shared"}
@@ -24,11 +24,12 @@ def refresh(pool, rows, *, shared_only=False):
             db.execute("BEGIN")
             where, params = pool._client_filter(db, scope)
             sources = policy.source_column(db, scope == "shared")
+            confidence = "confidence," if include_confidence else ""
             for start in range(0, len(ids), 128):
                 batch = ids[start : start + 128]
                 marks = ",".join("?" for _ in batch)
                 for row in db.execute(
-                    f"""SELECT id,text,origin,created,expires,{sources} AS contributors
+                    f"""SELECT id,text,origin,created,expires,{confidence}{sources} AS contributors
                         FROM notes n WHERE ({where}) AND id IN ({marks})
                         AND (expires IS NULL OR expires>?)""",
                     (*params, *batch, int(time.time())),

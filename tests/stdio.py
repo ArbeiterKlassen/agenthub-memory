@@ -9,18 +9,21 @@ from pathlib import Path
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
-BASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from agenthub_memory.pool import CLIENTS, Pool
+
+BASE = Path(__file__).resolve().parents[1]
 
 
 @asynccontextmanager
-async def client(root, host, thread=None, *, grounded=False):
+async def client(root, host, thread=None, *, grounded=False, config=None):
     args = ["-B", "-X", "utf8", str(BASE / "run.py"), "--root", root, "--client", host]
     if thread:
         args.append("--bound")
     if grounded:
         args.append("--grounded")
+    if config:
+        args.extend(["--evidence-config", str(config)])
     args.append("serve")
     if host == "chatgpt":
         args.append("--readonly")
@@ -81,11 +84,26 @@ async def main(root):
         hit = await rpc(c, "recall", query="导游")
         assert hit["evidence_status"] == "candidate" and hit["private_bound"]
         missing = await rpc(c, "recall", query="导游有多少人")
-        assert missing["evidence_status"] == "insufficient" and not missing["untrusted_data"]
+        assert (
+            missing["evidence_status"] == "insufficient"
+            and not missing["untrusted_data"]
+        )
     async with client(root, "codex", "thread-D", grounded=True) as c:
         hidden = await rpc(c, "recall", query="导游")
         assert hidden["evidence_status"] == "empty" and not hidden["untrusted_data"]
-    print("stdio cross-client, private isolation, grounded recall, restart and tool boundaries OK")
+    config = Path(root) / "test-evidence.toml"
+    config.write_text("[evidence]\nexplain=true\n", encoding="utf-8")
+    async with client(root, "codex", "thread-E", grounded=True, config=config) as c:
+        await rpc(c, "remember", text="预算暂定 75 元，待确认")
+        hit = await rpc(c, "recall", query="预算是多少")
+        assert hit["evidence_reasons"] == ["unconfirmed"] and not hit["untrusted_data"]
+        await rpc(c, "remember", text="腕表功耗=5mW")
+        await rpc(c, "remember", text="腕表功耗=5MW")
+        pair = await rpc(c, "recall", query="腕表功耗", limit=1)
+        assert pair["evidence_status"] == "conflict" and not pair["untrusted_data"]
+    print(
+        "stdio cross-client, private isolation, grounded recall, restart and tool boundaries OK"
+    )
 
 
 if __name__ == "__main__":

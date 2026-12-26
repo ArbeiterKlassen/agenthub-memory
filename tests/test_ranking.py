@@ -1,12 +1,13 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from agenthub_memory.evaluate import _publish
 from agenthub_memory.holdout import compare
 from agenthub_memory.pool import Pool
 from agenthub_memory.ranking import RetrievalPolicy
-from agenthub_memory.semantic import Hybrid
+from agenthub_memory.semantic import Hybrid, LocalModel
 
 
 class Fake:
@@ -96,5 +97,20 @@ class RankingTests(unittest.TestCase):
 
     def test_benchmark(self):
         result = compare(None, RetrievalPolicy(), encoder=self.encoder)
+        self.assertEqual(result["encoder"], "custom")
         self.assertEqual(result["hybrid"]["exact"]["top1"], 12)
         self.assertNotIn("图注", str(result))
+
+    def test_benchmark_identifies_the_loaded_encoder_without_local_paths(self):
+        manifest = self.root / "private-path" / "example.toml"
+        self.encoder.profile = LocalModel("A" * 64, "b" * 64, model="test.onnx")
+        with patch(
+            "agenthub_memory.semantic.Encoder", return_value=self.encoder
+        ) as factory:
+            result = compare(None, RetrievalPolicy(encoder_manifest=str(manifest)))
+        factory.assert_called_once_with(str(manifest))
+        self.assertEqual(
+            result["encoder"], {"test.onnx": "a" * 64, "tokenizer.json": "b" * 64}
+        )
+        self.assertEqual(result["policy"]["encoder_manifest"], "configured")
+        self.assertNotIn("private-path", str(result))

@@ -229,7 +229,13 @@ class Aliases(unittest.TestCase):
         hit = select(
             self.pool, self.engine.recall, query, matcher=self.engine.supported
         )
+        self.assertEqual(hit["evidence_status"], "insufficient")
+        self.assertEqual(hit["untrusted_data"], [])
+        # A known alias must not certify a record explicitly marked unconfirmed.
+        _publish(self.pool, "望远镜 采样间隔 为二十秒")
+        hit = select(self.pool, self.engine.recall, query, matcher=self.engine.supported)
         self.assertEqual(hit["evidence_status"], "candidate")
+        self.assertEqual([r["text"] for r in hit["untrusted_data"]], ["望远镜 采样间隔 为二十秒"])
         self.assertNotIn("sampling", hit["untrusted_data"][0]["text"])
         text = "望远镜 采样间隔 尚待确认"
         self.assertFalse(

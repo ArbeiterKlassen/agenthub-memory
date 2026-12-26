@@ -24,3 +24,10 @@ include tests/stdio.py
 include agenthub_memory/history.py agenthub_memory/visibility.py agenthub_memory/multilingual.py
 include tests/test_history.py tests/test_multilingual.py tests/longitudinal.py
 include docs/history.md docs/multilingual.md docs/longitudinal.md
+include agenthub_memory/anchors.py agenthub_memory/sufficiency.py agenthub_memory/pairwise.py
+include tests/test_sufficiency.py tests/answerability.py
+include agenthub_memory/polyglot.py tests/test_polyglot.py tests/semantic_holdout.py
+include tests/benchmark_polyglot.py docs/polyglot.md
+include tests/evidence_suite.py tests/fixtures/evidence_suite.json docs/evidence_suite.md
+include docs/evaluation.html tests/browser_evaluation.py
+include docs/pairwise.md tests/test_tokenizer_api.py

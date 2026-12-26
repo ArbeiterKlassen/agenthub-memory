@@ -94,6 +94,33 @@ class Evidence(unittest.TestCase):
             retire_token=y,
         )
 
+    def test_case_sensitive_values_are_reviewable(self):
+        from agenthub_memory.review import compare
+        from agenthub_memory.lifecycle import _candidates
+        import time
+
+        for key, first, second in (
+            ("腕表功耗", "5mW", "5MW"),
+            ("uplink rate", "10Mb/s", "10MB/s"),
+            ("source directory", "/Data/LibA", "/data/liba"),
+        ):
+            with self.subTest(key=key):
+                left, right = f"{key}={first}", f"{key}：{second}"
+                self.assertEqual(compare(left, right), "同名不同内容")
+                self.assertEqual(compare(left, f"{key.upper()}: {first}"), "重复候选")
+                a, b = [_publish(self.pool, text) for text in (left, right)]
+                self.assertEqual(
+                    select(self.pool, self.pool.recall, key, 1)["evidence_status"],
+                    "conflict",
+                )
+                with connect(self.pool.shared) as db:
+                    flags = list(_candidates(db, int(time.time()), key))
+                self.assertEqual({row["id"] for row in flags}, {a, b})
+                self.assertEqual(
+                    dispatch(self.projects, self.decision(a, b)),
+                    dict(kept=a, expired=b),
+                )
+
     def test_versioned_decision(self):
         a, b = [_publish(self.pool, t) for t in ("Language: en", "language=fr")]
         data = self.decision(a, b)

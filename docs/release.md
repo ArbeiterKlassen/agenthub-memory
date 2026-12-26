@@ -12,7 +12,7 @@
 python -m pip install build
 python scripts/release_check.py stage --out ../memory-public
 python -m build ../memory-public --outdir ../memory-dist
-python scripts/release_check.py verify --dist ../memory-dist --tag v1.4.0
+python scripts/release_check.py verify --dist ../memory-dist --tag v1.5.0
 ```
 
 用本次构建的版本替换示例标签。保存两个包的 SHA-256、解释器版本、依赖版本与测试结果。检查清单、比较文件和查找常见敏感模式只能覆盖已知风险。对外分享前仍需人工核对正文、截图及示例。
@@ -30,7 +30,7 @@ python scripts/release_check.py verify --dist ../memory-dist --tag v1.4.0
 另建并激活空虚拟环境，切换到不包含源码的目录。按实际位置调整以下相对路径。
 
 ```sh
-python -m pip install ../memory-dist/agenthub_memory-1.4.0-py3-none-any.whl
+python -m pip install ../memory-dist/agenthub_memory-1.5.0-py3-none-any.whl
 python -m pip check
 python -m agenthub_memory --version
 python -m agenthub_memory doctor --stdio

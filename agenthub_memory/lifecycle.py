@@ -7,7 +7,7 @@ from contextlib import closing
 
 from . import evolution, policy
 from .pool import connect, digest
-from .review import _counts, conflict_key, normalized
+from .review import _counts, conflict_key, conflict_value, normalized
 
 DAY = 86400
 DUE_DAYS = 90
@@ -55,7 +55,7 @@ def _candidates(db, now, query):
         key, text = row["id"], row["text"]
         prefix = conflict_key(text)
         normal = normalized(text)
-        variant = digest(normal) if prefix else None
+        variant = digest(conflict_value(text)) if prefix else None
         if prefix:
             versions = grouped.setdefault(prefix, {})
             versions.setdefault(variant, []).append(key)

@@ -6,6 +6,7 @@ import sys
 import tomllib
 from contextlib import suppress
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from threading import Lock
 from time import perf_counter_ns
@@ -35,14 +36,10 @@ class LocalModel:
 
     def __post_init__(self):
         for name in (self.model, self.tokenizer):
-            if not isinstance(name, str) or not re.fullmatch(
-                r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", name
-            ):
+            if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", name):
                 raise ValueError("use local filenames beside the encoder manifest")
         for digest in (self.model_sha256, self.tokenizer_sha256):
-            if not isinstance(digest, str) or not re.fullmatch(
-                r"[a-fA-F0-9]{64}", digest
-            ):
+            if not isinstance(digest, str) or not re.fullmatch(r"[a-fA-F0-9]{64}", digest):
                 raise ValueError("expected a SHA-256 digest")
         if self.pooling not in ("cls", "mean", "sentence"):
             raise ValueError("unknown pooling method")
@@ -50,8 +47,7 @@ class LocalModel:
             if type(n) is not int or n <= 0:
                 raise ValueError("expected positive integer length and batch size")
         if not all(
-            isinstance(s, str)
-            for s in (self.output, self.query_prefix, self.document_prefix)
+            isinstance(s, str) for s in (self.output, self.query_prefix, self.document_prefix)
         ):
             raise ValueError("expected strings for prefixes and output name")
 
@@ -84,11 +80,7 @@ def _tokenizer(legacy_libs):
     except ModuleNotFoundError as error:
         # Legacy built-in installations kept tokenizers in a private libs folder.
         # Custom model folders must never be Python import roots.
-        if (
-            error.name != "tokenizers"
-            or legacy_libs is None
-            or not legacy_libs.is_dir()
-        ):
+        if error.name != "tokenizers" or legacy_libs is None or not legacy_libs.is_dir():
             raise
         path = str(legacy_libs)
         sys.path.append(path)
@@ -97,6 +89,47 @@ def _tokenizer(legacy_libs):
         finally:
             sys.path.remove(path)
     return Tokenizer
+
+
+def _padding(tokenizer):
+    """Some XLM tokenizers ship without a padding policy and reserve zero for BOS."""
+    for candidate in ("[PAD]", "<pad>"):
+        index = tokenizer.token_to_id(candidate)
+        if index is not None:
+            return {"pad_id": index, "pad_token": candidate}
+    return {}
+
+
+def prepare_batch(tokenizer, max_length, *, legacy_libs=None):
+    """Load verified bytes only. Older releases configure a mutable tokenizer,
+    while 1.x separates the specification from its compiled implementation.
+    """
+    factory = _tokenizer(legacy_libs)
+    if hasattr(factory, "from_buffer"):
+        codec = factory.from_buffer(tokenizer)
+        if codec.padding is None:
+            codec.enable_padding(**_padding(codec))
+        codec.enable_truncation(max_length=max_length)
+        return codec.encode_batch
+
+    from tokenizers import Padding, Truncation
+
+    spec = factory.from_str(tokenizer.decode("utf-8"))
+    codec = spec.compile()
+    return partial(
+        codec.encode_batch,
+        padding=spec.padding or Padding(**_padding(codec)),
+        truncation=Truncation(max_length=max_length),
+    )
+
+
+def integer_inputs(np, batch, names):
+    fields = {"input_ids": "ids", "attention_mask": "attention_mask", "token_type_ids": "type_ids"}
+    return {
+        key: np.asarray([getattr(e, attr) for e in batch], dtype=np.int64)
+        for key, attr in fields.items()
+        if key in names
+    }
 
 
 class Encoder:
@@ -112,17 +145,13 @@ class Encoder:
         )
         tokenizer = _verified(folder / profile.tokenizer, profile.tokenizer_sha256)
         model = _verified(folder / profile.model, profile.model_sha256)
-        factory = _tokenizer(folder / "libs" if manifest is None else None)
-        self.tok = factory.from_buffer(tokenizer)
-        if self.tok.padding is None:
-            self.tok.enable_padding()
-        self.tok.enable_truncation(max_length=profile.max_length)
+        self._batch = prepare_batch(
+            tokenizer, profile.max_length, legacy_libs=folder / "libs" if manifest is None else None
+        )
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 2
         opts.inter_op_num_threads = 1
-        self.model = ort.InferenceSession(
-            model, opts, providers=["CPUExecutionProvider"]
-        )
+        self.model = ort.InferenceSession(model, opts, providers=["CPUExecutionProvider"])
         self.inputs = {spec.name for spec in self.model.get_inputs()}
         if (
             not {"input_ids", "attention_mask"}
@@ -147,21 +176,11 @@ class Encoder:
         embeddings = []
         size = self.profile.batch_size
         for start in range(0, len(texts), size):
-            batch = self.tok.encode_batch(
-                [prefix + text for text in texts[start : start + size]]
-            )
-            ids = np.asarray([e.ids for e in batch], dtype=np.int64)
-            mask = np.asarray([e.attention_mask for e in batch], dtype=np.int64)
-            inputs = {"input_ids": ids, "attention_mask": mask}
-            if "token_type_ids" in self.inputs:
-                inputs["token_type_ids"] = np.asarray(
-                    [e.type_ids for e in batch], dtype=np.int64
-                )
+            batch = self._batch([prefix + text for text in texts[start : start + size]])
+            inputs = integer_inputs(np, batch, self.inputs)
             output = self.model.run([self.output], inputs)[0]
-            mat = self._pool(output, mask)
-            embeddings.extend(
-                mat / np.maximum(np.linalg.norm(mat, axis=1, keepdims=True), 1e-8)
-            )
+            mat = self._pool(output, inputs["attention_mask"])
+            embeddings.extend(mat / np.maximum(np.linalg.norm(mat, axis=1, keepdims=True), 1e-8))
         return embeddings
 
     def _pool(self, output, mask):
@@ -179,15 +198,11 @@ class Encoder:
 
 
 class Hybrid:
-    def __init__(
-        self, pool, policy=None, *, encoder: TextEncoder | None = None, observer=None
-    ):
+    def __init__(self, pool, policy=None, *, encoder: TextEncoder | None = None, observer=None):
         pool.require_local()
         self.pool = pool
         self.policy = policy or RetrievalPolicy()
-        self._encoder = (
-            Encoder(self.policy.encoder_manifest) if encoder is None else encoder
-        )
+        self._encoder = Encoder(self.policy.encoder_manifest) if encoder is None else encoder
         self._binding = self._identity()
         self._vectors = VectorCache()
         self._observer = observer
@@ -223,13 +238,12 @@ class Hybrid:
         rows = list(result["untrusted_data"])
         if seeds:
             from .visibility import refresh
+
             rows.extend(refresh(self.pool, seeds, shared_only=shared_only))
         scopes = ("shared", "private") if result["private_bound"] else ("shared",)
         for scope in scopes:
             if self.pool.path(scope).exists():
-                rows.extend(
-                    self.pool.listing(scope, limit=self.policy.candidates_per_scope)
-                )
+                rows.extend(self.pool.listing(scope, limit=self.policy.candidates_per_scope))
         indexed = {}
         for row in rows:
             if self.pool.project_scope and row["state"] == "shared":
@@ -266,9 +280,7 @@ class Hybrid:
                 rows, bound = self._visible(query, shared_only, seeds)
                 if rows:
                     batch = self._vectors.encode(self.encoder, rows, query.strip())
-                    ordered = rank(
-                        query, rows, batch.documents, batch.query, self.policy
-                    )
+                    ordered = rank(query, rows, batch.documents, batch.query, self.policy)
                     # Access, expiry, text and attribution may change during encoding.
                     live, bound = self._visible(query, shared_only, seeds)
                     self._check_binding()
