@@ -26,6 +26,7 @@ PROJECT_FILES = {
 }
 EXTENSIONS = (".py", ".md", ".html", ".js", ".mjs", ".css", ".toml", ".typed")
 LIMIT = 2 * 1024 * 1024
+DISTRIBUTION_LIMIT = 16 * 1024 * 1024
 SENSITIVE = re.compile(
     r"(?i)(?:[a-z]:[/\\]+users[/\\]+|/(?:home|users)/)[\w.-]+"
     r"|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"
@@ -138,10 +139,19 @@ def stage(root: Path, out: Path) -> None:
     print(f"Staged {name} {version}, {len(files)} explicit files. Review before sharing.")
 
 
-def sdist(path: Path, prefix: str, expected: dict[str, bytes], sidecars: set[str]) -> bytes:
+def distribution(path: Path) -> bytes:
+    """Keep the inspected archive and the checksum input identical."""
+    regular(path)
+    with path.open("rb") as stream:
+        payload = stream.read(DISTRIBUTION_LIMIT + 1)
+    require(len(payload) <= DISTRIBUTION_LIMIT, "oversized distribution")
+    return payload
+
+
+def sdist(payload: bytes, prefix: str, expected: dict[str, bytes], sidecars: set[str]) -> bytes:
     seen: set[str] = set()
     metadata = b""
-    with tarfile.open(path, "r|gz") as archive:
+    with tarfile.open(fileobj=io.BytesIO(payload), mode="r|gz") as archive:
         for index, item in enumerate(archive):
             require(index < 512 and item.name.split("/")[0] == prefix, "unexpected sdist root")
             name = item.name.removeprefix(prefix + "/")
@@ -173,13 +183,13 @@ class EntryPoints(configparser.ConfigParser):
         return optionstr
 
 
-def wheel(path: Path, prefix: str, expected: dict[str, bytes], scripts: dict[str, str]) -> bytes:
+def wheel(payload: bytes, prefix: str, expected: dict[str, bytes], scripts: dict[str, str]) -> bytes:
     info = prefix + ".dist-info/"
     generated = {"METADATA", "WHEEL", "RECORD", "top_level.txt"}
     if scripts:
         generated.add("entry_points.txt")
     allowed = expected.keys() | {info + n for n in generated}
-    with zipfile.ZipFile(path) as archive:
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
         require(
             len(archive.namelist()) == len(allowed) and set(archive.namelist()) == allowed,
             "unexpected, duplicate or missing wheel file",
@@ -235,9 +245,7 @@ def verify(root: Path, dist: Path, tag: str | None = None) -> None:
     regular(dist, folder=True)
     tar, whl = dist / (prefix + ".tar.gz"), dist / (prefix + "-py3-none-any.whl")
     require(set(dist.iterdir()) - {dist / ".gitignore"} == {tar, whl}, "expected one sdist and one wheel")
-    for path in (tar, whl):
-        regular(path)
-        require(path.stat().st_size <= 16 * 1024 * 1024, "oversized distribution")
+    source_bytes, wheel_bytes = distribution(tar), distribution(whl)
     egg = ("src/" if cli else "") + slug + ".egg-info/"
     metadata = {"PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt"}
     scripts = tomllib.loads(files["pyproject.toml"].decode())["project"].get("scripts", {})
@@ -245,15 +253,15 @@ def verify(root: Path, dist: Path, tag: str | None = None) -> None:
         metadata.add("entry_points.txt")
     sidecars = {"PKG-INFO", "setup.cfg"} | {egg + n for n in metadata}
     runtime[f"{prefix}.dist-info/licenses/LICENSE"] = files["LICENSE"]
-    for raw in (sdist(tar, prefix, files, sidecars), wheel(whl, prefix, runtime, scripts)):
+    for raw in (sdist(source_bytes, prefix, files, sidecars), wheel(wheel_bytes, prefix, runtime, scripts)):
         meta = BytesParser().parsebytes(raw)
         require(meta.get_all("Name") == [name] and meta.get_all("Version") == [version], "wrong metadata")
         require(
             meta.get_all("License-Expression") == ["MIT"] and meta.get_all("License-File") == ["LICENSE"],
             "wrong license metadata",
         )
-    for path in (tar, whl):
-        print(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}")
+    for path, data in ((tar, source_bytes), (whl, wheel_bytes)):
+        print(f"{hashlib.sha256(data).hexdigest()}  {path.name}")
 
 
 def main() -> None:
