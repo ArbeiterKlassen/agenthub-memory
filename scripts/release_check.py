@@ -26,6 +26,8 @@ PROJECT_FILES = {
 }
 EXTENSIONS = (".py", ".md", ".html", ".js", ".mjs", ".css", ".toml", ".typed")
 LIMIT = 2 * 1024 * 1024
+LICENSE_ID = "LicenseRef-MITNC-1.1"
+LICENSE_SHA256 = "13308d8eb5cf561ca23a5ac6e72f58ed0a43ff150ea4859eeae566db8ac8db15"
 DISTRIBUTION_LIMIT = 16 * 1024 * 1024
 SENSITIVE = re.compile(
     r"(?i)(?:[a-z]:[/\\]+users[/\\]+|/(?:home|users)/)[\w.-]+"
@@ -96,8 +98,8 @@ def inventory(root: Path) -> tuple[str, str, dict[str, bytes]]:
     name, version = project["name"], project["version"]
     require(name in MODULES and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "unknown project/version")
     require(
-        project.get("license") == "MIT" and project.get("license-files") == ["LICENSE"],
-        "expected MIT project license and explicit LICENSE",
+        project.get("license") == LICENSE_ID and project.get("license-files") == ["LICENSE"],
+        "expected MITNC-1.1 project license and explicit LICENSE",
     )
     module = MODULES[name]
     for line in files["MANIFEST.in"].decode().splitlines():
@@ -114,7 +116,11 @@ def inventory(root: Path) -> tuple[str, str, dict[str, bytes]]:
                 raise ValueError(f"listed file not found: {entry}") from exc
     required = PUBLIC_FILES | PROJECT_FILES[name]
     require(required <= files.keys(), f"missing required includes: {sorted(required - files.keys())}")
-    require(files["LICENSE"].strip(), "empty license")
+    normalized_license = files["LICENSE"].replace(b"\r\n", b"\n")
+    require(
+        hashlib.sha256(normalized_license).hexdigest() == LICENSE_SHA256,
+        "license differs from the reviewed MITNC-1.1 text and copyright notice",
+    )
     # A missing module must fail here, even if a filtered build happens to work.
     found = {f.relative_to(root).as_posix() for f in (root / module).rglob("*.py")}
     require(
@@ -257,7 +263,8 @@ def verify(root: Path, dist: Path, tag: str | None = None) -> None:
         meta = BytesParser().parsebytes(raw)
         require(meta.get_all("Name") == [name] and meta.get_all("Version") == [version], "wrong metadata")
         require(
-            meta.get_all("License-Expression") == ["MIT"] and meta.get_all("License-File") == ["LICENSE"],
+            meta.get_all("License-Expression") == [LICENSE_ID]
+            and meta.get_all("License-File") == ["LICENSE"],
             "wrong license metadata",
         )
     for path, data in ((tar, source_bytes), (whl, wheel_bytes)):

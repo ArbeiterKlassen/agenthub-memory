@@ -1,6 +1,6 @@
 # 构建、安装与回退
 
-适用 Python 3.11 及以上。项目按 [MIT](../LICENSE) 许可分发。本地命令 `stage` 与 `verify` 只整理、核对文件和生成校验结果。向托管平台或软件仓库发布前，请另行确认授权、依赖许可、源码内容及目标版本。
+适用 Python 3.11 及以上。项目按 [MITNC-1.1](../LICENSE) 许可分发。本地命令 `stage` 与 `verify` 只整理、核对文件和生成校验结果。向托管平台或软件仓库发布前，请另行确认授权、依赖许可、源码内容及目标版本。
 
 **推送版本标签会触发发布。** 在启用随附 GitHub Actions 工作流的仓库中，推送 `v*` 标签会启动测试和版本核验。通过后，工作流会创建 GitHub Release 并附带 sdist、wheel 和 `SHA256SUMS`，不会上传 PyPI。日常分支推送与拉取请求只运行检查。演练时在本地使用 `verify --tag`，无需创建或推送标签。建议在仓库中限制版本标签的创建与修改权限。
 
@@ -12,7 +12,7 @@
 python -m pip install build
 python scripts/release_check.py stage --out ../memory-public
 python -m build ../memory-public --outdir ../memory-dist
-python scripts/release_check.py verify --dist ../memory-dist --tag v1.2.0
+python scripts/release_check.py verify --dist ../memory-dist --tag v1.2.1
 ```
 
 用本次构建的版本替换示例标签。保存两个包的 SHA-256、解释器版本、依赖版本与测试结果。检查清单、比较文件和查找常见敏感模式只能覆盖已知风险。对外分享前仍需人工核对正文、截图及示例。
@@ -30,7 +30,7 @@ python scripts/release_check.py verify --dist ../memory-dist --tag v1.2.0
 另建并激活空虚拟环境，切换到不包含源码的目录。按实际位置调整以下相对路径。
 
 ```sh
-python -m pip install ../memory-dist/agenthub_memory-1.2.0-py3-none-any.whl
+python -m pip install ../memory-dist/agenthub_memory-1.2.1-py3-none-any.whl
 python -m pip check
 python -m agenthub_memory --version
 python -m agenthub_memory doctor --stdio

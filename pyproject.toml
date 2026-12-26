@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agenthub-memory"
-version = "1.2.0"
+version = "1.2.1"
 description = "Local memory with reviewed sharing, conversation isolation and project vaults"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.1"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["mcp==2.2.0"]
