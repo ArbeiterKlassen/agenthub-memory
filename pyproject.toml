@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenthub-memory"
+version = "1.2.0"
+description = "Local memory with reviewed sharing, conversation isolation and project vaults"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["mcp==2.2.0"]
+
+[project.optional-dependencies]
+semantic = ["numpy", "onnxruntime", "tokenizers"]
+windows = ["pywin32>=311; sys_platform == 'win32'", "psutil>=7.0; sys_platform == 'win32'"]
+
+[tool.setuptools]
+packages = ["agenthub_memory"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+agenthub_memory = ["web/*.html", "web/*.css", "web/*.js"]

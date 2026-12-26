@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AgentHub Memory · 本机记忆手册</title>
+<style>
+:root{--page:#faf9f5;--ink:#172e2d;--quiet:#536864;--line:#cfd7ce;--wash:#e7eee6;--leaf:#216755;--warm:#aa451e;--terminal:#142e2c;--mono:ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){
+:root{--page:#14201f;--ink:#e7eee7;--quiet:#b0c1bb;--line:#3a514b;--wash:#213633;--leaf:#8fddc1;--warm:#fba47e;--terminal:#0b1615}
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+button,input{color:inherit;font:inherit}
+button{border:0;background:transparent;cursor:pointer}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--warm)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+header,main,footer{width:min(1120px,91vw);margin:auto}
+header,footer,.brand,.links,.bar,.search{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-size:19px;font-weight:650;letter-spacing:-.4px}
+.brand svg{color:var(--leaf);width:32px}
+.links{gap:24px;font-size:14px}
+.version,.note,kbd,.tag,.number{font:13px/1.5 var(--mono);letter-spacing:.04em}
+.version,.note{color:var(--quiet)}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:clamp(38px,6vw,90px);padding:48px 0}
+aside{align-self:start;position:sticky;top:24px}
+.search{gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:4px}
+.search:focus-within{border-color:var(--leaf)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:14px}
+.search input::placeholder{color:var(--quiet)}
+kbd{border:1px solid var(--line);padding:0 6px;color:var(--quiet)}
+.label{font-size:13px;color:var(--quiet);margin:29px 0 10px}
+nav a{display:block;font-size:15px;padding:6px 12px;border-left:2px solid var(--line)}
+nav a:hover,nav a[aria-current]{background:var(--wash);color:var(--leaf);border-color:var(--leaf)}
+aside p{font-size:13px;color:var(--quiet);margin:18px 0}
+.hero{position:relative;display:grid;grid-template-columns:1fr minmax(140px,30%);align-items:center;gap:26px}
+.tag,.number{color:var(--warm)}
+.tag::before{content:"";display:inline-block;width:23px;border-top:2px solid;vertical-align:middle;margin-right:10px}
+h1,h2,p{margin:0}
+h1{font:600 clamp(35px,4.2vw,56px)/1.25 "Songti SC","SimSun",serif;letter-spacing:.035em;margin:12px 0 16px}
+.hero p,.intro,.guide small{color:var(--quiet)}
+.hero svg{color:var(--leaf);width:100%;max-height:184px}
+h2{font-size:22px;font-weight:650;letter-spacing:.03em}
+section{margin-top:42px;scroll-margin-top:24px}
+.intro{font-size:15px;margin-top:8px}
+.tabs{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:6px 2px 8px;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--leaf);border-color:currentColor;font-weight:650}
+.terminal{color:#f4f8e9;background:var(--terminal);padding:15px 20px 20px;border-radius:4px}
+.bar{font:13px var(--mono);color:#abccbf}
+#copy{border:1px solid #62837b;padding:4px 10px;border-radius:3px;color:#edfff8;line-height:1.5}
+#copy:hover{background:#365953;color:white}
+pre{margin:12px 0 2px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 var(--mono)}
+#hint,#status{font-size:14px;margin-top:12px;color:var(--quiet)}
+#status:not(:empty){border-left:2px solid var(--warm);padding-left:12px}
+#guides h2{border-bottom:1px solid var(--line);padding-bottom:12px}
+.guide{display:grid;grid-template-columns:28px 150px 1fr 22px;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:18px 4px;scroll-margin-top:24px}
+.guide small{font-size:14px}
+.guide:hover,.guide:target{background:var(--wash)}
+.arrow{font-size:20px}
+footer{padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--quiet)}
+[hidden]{display:none!important}
+@media(max-width:850px){
+main{display:block;padding:24px 0 32px}
+aside{position:static;margin-bottom:32px}
+aside p,.label,kbd{display:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+nav a{font-size:14px;padding:4px 7px;border:0}
+.hero{gap:15px}
+}
+@media(max-width:560px){
+header{height:66px}
+.brand{font-size:16px;gap:7px}
+.brand svg{width:26px}
+.links a{display:none}
+.hero{display:block}
+.hero svg{display:none}
+.tabs{gap:8px;justify-content:space-between}
+.tabs button{font-size:13px;padding-inline:0}
+.terminal{padding:14px}
+.guide{grid-template-columns:22px 1fr 20px;gap:4px 10px}
+.guide small{grid-column:2}
+.arrow{grid-column:3;grid-row:1/3}
+section{margin-top:32px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M2 9 16 2l14 7-14 7z" fill="currentColor"/>
+      <path d="M2 16l14 7 14-7M2 23l14 7 14-7"/>
+    </svg>
+    AgentHub Memory
+  </a>
+  <div class="links"><a href="../README.md">项目说明 ↗</a><a href="../LICENSE">MIT 许可 ↗</a><span class="version">v1.2.0</span></div>
+</header>
+<main>
+<aside>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5.6"/><path d="m11 11 5.5 5.5"/></svg>
+    <input id="query" type="search" aria-label="搜索指南标题、摘要和关键词" placeholder="搜索指南" aria-controls="guides">
+    <kbd>/</kbd>
+  </label>
+  <p class="label">使用手册</p>
+  <nav aria-label="站内导航">
+    <a href="#start">快速上手</a>
+    <a href="#retrieve">检索配置</a>
+    <a href="#review">审核与共享</a>
+    <a href="#check">定期复核</a>
+    <a href="#backup">备份与恢复</a>
+    <a href="#rotate">恢复点轮换</a>
+    <a href="#release">构建与发行</a>
+  </nav>
+  <p>按 / 搜索，按 Esc 清空。<br>指南使用 Markdown 格式，可在本机编辑器中阅读。</p>
+</aside>
+<article>
+  <div class="hero">
+    <div><div class="tag">FIELD GUIDE &nbsp; / &nbsp; 01</div>
+      <h1>本机记忆手册</h1>
+      <p>让不同客户端复用经过审核的经验。会话笔记留在当前对话，项目记录按环境分开管理。</p>
+    </div>
+    <svg viewBox="0 0 230 180" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".3"/></pattern>
+        <path id="layer" d="m17 53 99-47 97 47-97 48z"/>
+      </defs>
+      <path fill="url(#grid)" d="M0 0h230v180H0z"/>
+      <g stroke="currentColor" stroke-width="1.6">
+        <use href="#layer" y="72" fill="var(--wash)"/>
+        <use href="#layer" y="36" fill="var(--page)"/>
+        <use href="#layer" fill="var(--wash)"/>
+        <path d="M17 53v73M116 101v72m97-120v72" stroke-dasharray="3 4"/>
+        <path d="m53 36 96 49m-64-65 95 48M51 70l99-48M83 85l98-48" opacity=".36"/>
+      </g>
+      <path fill="var(--warm)" d="m85 52 33-16 31 16-33 17z"/>
+      <circle cx="116" cy="137" r="4" fill="var(--warm)"/>
+    </svg>
+  </div>
+  <section id="start">
+    <h2>快速上手</h2>
+    <p class="intro">使用 Python 3.11 或以上版本，在虚拟环境中打开已审核的源码根目录。</p>
+    <div class="tabs" role="group" aria-label="命令示例">
+      <button type="button" aria-pressed="true">安装自检</button>
+      <button type="button" aria-pressed="false">提出候选</button>
+      <button type="button" aria-pressed="false">审核查询</button>
+      <button type="button" aria-pressed="false">备份预演</button>
+    </div>
+    <div class="terminal">
+      <div class="bar"><span>TERMINAL</span><button type="button" id="copy">复制命令</button></div>
+      <pre id="code" tabindex="0">python -m pip install .
+python -m agenthub_memory doctor --stdio</pre>
+    </div>
+    <p id="hint" aria-live="polite">自检只用临时合成数据，验证七种客户端标签下的权限与 MCP 握手。接入真实宿主后请再单独验证。</p>
+  </section>
+  <section id="guides">
+    <h2>操作指南</h2>
+    <p id="status" role="status"></p>
+    <a class="guide" id="retrieve" data-keys="semantic config 模型 语义 ranking toml recall" href="retrieval.md">
+      <span class="number">01</span><strong>检索配置</strong>
+      <small>选择词法或本地混合检索，调整参数并运行留出评测。</small><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="guide" id="review" data-keys="权限 共享 授权 候选 隔离 脱敏 审批" href="evolution.md">
+      <span class="number">02</span><strong>审核与共享</strong>
+      <small>核对候选记录的来源，处理冲突和跨项目经验转入。</small><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="guide" id="check" data-keys="失效 review evaluate" href="lifecycle.md">
+      <span class="number">03</span><strong>定期复核</strong>
+      <small>检查过期记录、重复内容和词法检索效果。</small><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="guide" id="backup" data-keys="snapshot restore 哈希 数据库 sqlite" href="snapshot.md">
+      <span class="number">04</span><strong>备份与恢复</strong>
+      <small>在线创建快照，核对摘要，在独立目录演练恢复。</small><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="guide" id="rotate" data-keys="retention watch 自动轮换 计划 定时" href="retention.md">
+      <span class="number">05</span><strong>恢复点轮换</strong>
+      <small>设置备份间隔与保留数量，验证和归档旧恢复点。</small><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="guide" id="release" data-keys="安装 升级 回退 wheel sdist pip MIT 许可 license 打包 CI 测试" href="release.md">
+      <span class="number">06</span><strong>构建与发行</strong>
+      <small>从公开清单构建安装包，验证版本与文件内容。</small><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+</article>
+</main>
+<footer><span>AgentHub Memory &nbsp; / &nbsp; <a href="../LICENSE">MIT</a></span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const byId = id => document.getElementById(id)
+const search = byId("query")
+const guides = [...document.querySelectorAll(".guide")]
+const nav = [...document.querySelectorAll("nav a")]
+function filterGuides() {
+  const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+  const count = guides.filter(row => {
+    const index = [row.textContent, row.dataset.keys, row.getAttribute("href")].join(" ").toLowerCase()
+    row.hidden = !words.every(term => index.includes(term))
+    return !row.hidden
+  }).length
+  byId("status").textContent = words.length ? count ? "匹配 " + count + " 篇。按 Enter 查看首项。" : "没有找到指南。试试「共享」「快照」或「安装」。" : ""
+  byId("start").hidden = Boolean(words.length)
+  document.querySelector(".hero").hidden = Boolean(words.length)
+}
+function reset() {
+  search.value = ""
+  filterGuides()
+}
+search.addEventListener("input", filterGuides)
+search.addEventListener("keydown", event => {
+  if (event.key === "Enter") guides.find(row => !row.hidden)?.focus()
+})
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    reset()
+    search.blur()
+  } else if (event.key === "/" && !event.ctrlKey && !event.altKey && !event.metaKey && event.target !== search) {
+    event.preventDefault()
+    search.focus()
+  }
+})
+function markCurrent() {
+  for (const link of nav) {
+    if (link.hash === (location.hash || "#start")) link.setAttribute("aria-current","location")
+    else link.removeAttribute("aria-current")
+  }
+}
+nav.forEach(link => link.addEventListener("click", reset))
+window.addEventListener("hashchange", markCurrent)
+markCurrent()
+
+const code = byId("code")
+const hint = byId("hint")
+const copy = byId("copy")
+const base = "python -m agenthub_memory --root ./demo-memory "
+const examples = [
+  [code.textContent, hint.textContent],
+  [base + '--client codex propose "文档站的插图优先使用 SVG。"\n' + base + 'list pending',
+   "请在空目录试用。此后保持工作目录不变。示例记录会保存在 demo-memory 中，等待本机操作者审核。"],
+  [base + 'panel\n' + base + '--client codex recall "插图"',
+   "逐行执行。先在面板确认记录并批准共享，停止面板进程后，再执行第二行查询。"],
+  ["python -m agenthub_memory.retention --root ./demo-memory --store ./demo-cycle run --dry-run",
+   "先用上一步产生的测试库检查轮换计划。预演不会创建恢复点。正式使用时请为备份选择独立的本机目录。"]
+]
+const buttons = [...document.querySelectorAll(".tabs button")]
+let restoreLabel
+buttons.forEach((button, index) => button.addEventListener("click", () => {
+  buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)))
+  code.textContent = examples[index][0]
+  hint.textContent = examples[index][1]
+  copy.textContent = "复制命令"
+}))
+copy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(code.textContent)
+    copy.textContent = "已复制"
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(code)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    copy.textContent = "已选中，请手动复制"
+  }
+  clearTimeout(restoreLabel)
+  restoreLabel = setTimeout(() => { copy.textContent = "复制命令" }, 2500)
+})
+</script>
+</body>
+</html>

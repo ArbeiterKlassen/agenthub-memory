@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记忆库 · AgentHub Memory</title><link rel="stylesheet" href="/ui.css"></head>
+<body>
+<aside>
+  <header><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#faaf78" d="M2 19 18 27 34 19 34 25 18 33 2 25Z"/><path fill="#e1dfef" d="M2 10 18 18 34 10 34 16 18 24 2 16Z"/><path fill="#fffdf7" d="M4 8 18 1 32 8 18 15Z"/></svg><strong>AgentHub<small>MEMORY · 1.1</small></strong></header>
+  <div class="scope"><label for="space">记忆范围</label><select id="space"></select></div>
+  <nav aria-label="记忆视图">
+    <button data-state="shared" class="selected"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16M12 9h5m-5 4h4"/></svg>已发布 <b id="ns">0</b></button>
+    <button data-state="pending"><svg viewBox="0 0 24 24"><path d="M2 14 6 5h12l4 9v5H2zm0 0h6l2 2h4l2-2h6"/></svg>待审核 <b id="np">0</b></button>
+    <button data-state="expiring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>即将到期 <b id="ne">0</b></button>
+    <button data-state="lifecycle"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h16V4h-5M9 2h6v4H9zM8 13l3 3 5-6"/></svg>定期复核</button>
+    <button data-state="events"><svg viewBox="0 0 24 24"><path d="M4 4v16m5-15h11M9 12h8M9 19h11"/></svg>变更记录</button>
+  </nav>
+  <button id="vaults">项目私库 <span aria-hidden="true">↗</span></button>
+  <footer><div id="service">检查隧道状态…</div>仅本机管理 · 不显示对话私库</footer>
+</aside>
+<main>
+  <div class="top"><div><small id="crumb">记忆库</small><h1 id="heading">已发布</h1></div><button id="refresh">↻　刷新</button></div>
+  <p id="hint"></p>
+  <div class="tools" id="tools"><input type="search" id="query" maxlength="160" placeholder="在当前范围搜索记忆" aria-label="搜索正文">
+  <button id="lesson" hidden>＋ 项目经验</button></div>
+  <div id="filters" role="group" aria-label="复核原因" hidden>
+    <button data-category="all">全部 <b>0</b></button>
+    <button data-category="conflict">同名异文 <b>0</b></button>
+    <button data-category="due">长期未核 <b>0</b></button>
+    <button data-category="expiring">即将到期 <b>0</b></button>
+  </div>
+  <section id="cards" aria-label="记忆列表"></section>
+  <div class="pager"><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</main>
+<dialog id="inventory" aria-labelledby="inventoryTitle">
+  <div class="top"><h2 id="inventoryTitle">项目私库</h2><button id="closeInventory">关闭</button></div>
+  <p>按环境和项目查看本机存量。正文、标签与来源仅在对应环境的项目内查阅。</p>
+  <div id="inventoryBody"></div>
+</dialog>
+<dialog id="modal" aria-labelledby="actionTitle">
+  <h2 id="actionTitle"></h2><p id="target"></p>
+  <textarea id="body" maxlength="800" aria-label="记忆正文"></textarea>
+  <fieldset id="audience" hidden><legend>本机可见端</legend><div id="choices"></div></fieldset>
+  <label id="duration" hidden>从现在起有效天数，0 表示长期<input id="days" type="number" min="0" max="3650" step="1"></label>
+  <section id="versions" hidden></section>
+  <p id="explain"></p><div class="actions"><button id="cancel">取消</button><button class="primary" id="confirm">确认</button></div>
+</dialog>
+<dialog id="lessonModal" aria-labelledby="lessonTitle">
+  <h2 id="lessonTitle">记录项目经验</h2><p id="projectName"></p>
+  <div id="lessonFields">
+  <label id="targetLabel" hidden>目标项目<select id="targetSpace"></select></label>
+  <label>主题<input id="topic" maxlength="50" placeholder="例如，图表验收"></label>
+  <label>适用条件<input id="context" maxlength="150"></label>
+  <label>做法<input id="decision" maxlength="320"></label>
+  <label>验证依据<input id="evidence" maxlength="200" placeholder="填写可复查的测试和核对结果"></label>
+  <p id="lessonHint">仅提交到当前项目的待审核列表。请勿填写密钥、私聊原文或未脱敏个人资料。</p>
+  </div>
+  <div id="preview" hidden aria-live="polite"></div>
+  <p id="lessonError" role="alert"></p>
+  <div class="actions"><button id="discard">取消</button><button id="backEdit" hidden>返回编辑</button><button id="submitLesson" class="primary">提交审核</button></div>
+</dialog>
+<dialog id="decisionModal" aria-labelledby="decisionTitle">
+  <h2 id="decisionTitle">核对记忆</h2>
+  <div id="comparison"></div><p id="decisionHint"></p>
+  <div class="actions"><button id="abstain">取消</button><button id="keep">保留原项</button><button id="replace" class="primary">登记替换</button></div>
+</dialog>
+<output id="notice" role="status" hidden></output>
+<script src="/ui.js"></script></body></html>

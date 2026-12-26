@@ -1,0 +1,19 @@
+# Local inventories, operator notes, tests requiring desktop adapters and user settings stay on the host.
+prune tests
+include README.md LICENSE scripts/release_check.py
+include run.py docs/release.md docs/evolution.md docs/lifecycle.md
+include docs/snapshot.md docs/retention.md docs/retrieval.md docs/index.html
+include agenthub_memory/__init__.py agenthub_memory/__main__.py agenthub_memory/doctor.py
+include agenthub_memory/evolution.py agenthub_memory/lessons.py agenthub_memory/owner.py
+include agenthub_memory/panel.py agenthub_memory/policy.py agenthub_memory/pool.py
+include agenthub_memory/projects.py agenthub_memory/relay.py agenthub_memory/review.py
+include agenthub_memory/semantic.py agenthub_memory/server.py agenthub_memory/storage.py
+include agenthub_memory/vault_api.py agenthub_memory/vault.py agenthub_memory/snapshot.py
+include agenthub_memory/lifecycle.py agenthub_memory/evaluate.py
+include agenthub_memory/retention.py agenthub_memory/ranking.py agenthub_memory/holdout.py
+include agenthub_memory/web/index.html agenthub_memory/web/ui.css agenthub_memory/web/ui.js
+include tests/test_boundaries.py tests/test_cloud.py tests/test_doctor.py tests/test_evaluate.py
+include tests/test_evolution.py tests/test_library.py tests/test_lifecycle.py tests/test_owner.py
+include tests/test_pool.py tests/test_projects.py tests/test_relay.py tests/test_retention.py
+include tests/test_snapshot.py tests/test_vault.py tests/test_ranking.py
+include tests/fixtures/retrieval_holdout.json

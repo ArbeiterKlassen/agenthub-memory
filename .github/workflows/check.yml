@@ -1,0 +1,87 @@
+name: Acceptance
+"on":
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: github.event.deleted != true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ['3.11', '3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Stage reviewed sources
+        run: python scripts/release_check.py stage --out build/public
+      - run: python -m pip install build ".[windows]" httpx starlette uvicorn
+      - run: python -B -X utf8 -m unittest discover -s tests -p "test_*.py"
+      - run: python -B -X utf8 -m agenthub_memory.evaluate
+      - name: Build a wheel from the staged sdist
+        run: python -m build build/public --outdir dist
+      - name: Verify the release against the checkout
+        run: python scripts/release_check.py verify --dist dist
+      - name: Reinstall the verified wheel
+        run: python -c "import glob,subprocess,sys; wheel,=glob.glob('dist/*.whl'); subprocess.check_call([sys.executable,'-m','pip','install','--no-deps','--force-reinstall',wheel])"
+      - name: Run the wheel's isolated stdio probe outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python -I -B -X utf8 -m agenthub_memory doctor --stdio
+      - name: Verify the tag and generate checksums for one portable build
+        id: bundle
+        if: >-
+          github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+          matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          python scripts/release_check.py verify --dist dist --tag "$TAG" > SHA256SUMS
+          mv SHA256SUMS dist/
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outcome == 'success'
+        with:
+          name: verified-release
+          if-no-files-found: error
+          path: |
+            dist/*.tar.gz
+            dist/*.whl
+            dist/SHA256SUMS
+
+  release:
+    needs: checks
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release
+          path: dist
+      # Keep source, build hooks and project scripts out of the privileged job.
+      - name: Publish the checked tag and assets
+        working-directory: dist
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          prefix="agenthub_memory-${TAG#v}"
+          sdist="$prefix.tar.gz"
+          wheel="$prefix-py3-none-any.whl"
+          sha256sum --text "$sdist" "$wheel" | cmp - SHA256SUMS
+          gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes "$sdist" "$wheel" SHA256SUMS
