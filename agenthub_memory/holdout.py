@@ -10,6 +10,7 @@ from statistics import median
 from time import perf_counter
 
 from .evaluate import CASES, NEGATIVES, _publish
+from .grounding import select
 from .pool import Pool
 from .ranking import RetrievalPolicy
 from .semantic import FILES, Hybrid
@@ -66,6 +67,9 @@ def compare(fixture, policy, *, encoder=None):
             "hybrid_warmup_ms": warmup,
             "lexical": measure(pool.recall, questions),
             "hybrid": measure(hybrid.recall, questions),
+            "grounded": measure(
+                lambda q, k: select(pool, hybrid.recall, q, k), questions
+            ),
         }
 
 

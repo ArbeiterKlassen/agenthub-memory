@@ -19,6 +19,9 @@ def dispatch(projects, data, *, console=False):
         return inventory(projects.root)
     space = data["space"]
     pool = projects.owner_pool(space)
+    if op == "adjudicate" and not console:
+        from .grounding import adjudicate
+        return adjudicate(pool, data["keep"], data["keep_token"], data["retire"], data["retire_token"])
     if op == "list" and data["state"] == "lifecycle":
         from .lifecycle import inspect
         return inspect(pool, data.get("offset", 0), data.get("query", ""), data.get("category", "all"))

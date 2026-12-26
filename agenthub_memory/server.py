@@ -5,8 +5,10 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 
 
-def make_server(pool, readonly=False, *, cloud=False, hybrid=None):
+def make_server(pool, readonly=False, *, cloud=False, hybrid=None, evidence=None):
     cloud = cloud or pool.client == "chatgpt"
+    if cloud and evidence is not None:
+        raise ValueError("evidence selection is local only")
     if hybrid is not None and (cloud or hybrid.pool is not pool):
         raise ValueError("hybrid retrieval requires the same local pool")
     if cloud and pool.project_scope:
@@ -34,6 +36,9 @@ def make_server(pool, readonly=False, *, cloud=False, hybrid=None):
     @app.tool(structured_output=True, **options)
     def pool_recall(query: str, limit: int = 5) -> dict[str, Any]:
         """Search approved shared facts and, only if bound, this conversation. Use short keywords."""
+        if evidence is not None:
+            from .grounding import select
+            return select(pool, (hybrid or pool).recall, query, limit, shared_only=readonly, settings=evidence)
         if hybrid is not None:
             return hybrid.recall(query, limit, shared_only=readonly)
         return pool.recall(query, limit, shared_only=readonly, cloud=cloud)

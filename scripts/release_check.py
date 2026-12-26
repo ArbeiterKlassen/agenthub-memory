@@ -22,7 +22,7 @@ PUBLIC_FILES = {"README.md", "LICENSE", "scripts/release_check.py", "docs/index.
 HOLDOUT = "tests/fixtures/retrieval_holdout.json"
 PROJECT_FILES = {
     "agent-plugin-check": {"CONTRIBUTING.md"},
-    "agenthub-memory": {"run.py", HOLDOUT},
+    "agenthub-memory": {"run.py", HOLDOUT, "tests/fixtures/grounding_holdout.json"},
 }
 EXTENSIONS = (".py", ".md", ".html", ".js", ".mjs", ".css", ".toml", ".typed")
 LIMIT = 2 * 1024 * 1024
@@ -189,7 +189,9 @@ class EntryPoints(configparser.ConfigParser):
         return optionstr
 
 
-def wheel(payload: bytes, prefix: str, expected: dict[str, bytes], scripts: dict[str, str]) -> bytes:
+def wheel(
+    payload: bytes, prefix: str, expected: dict[str, bytes], scripts: dict[str, dict[str, str]]
+) -> bytes:
     info = prefix + ".dist-info/"
     generated = {"METADATA", "WHEEL", "RECORD", "top_level.txt"}
     if scripts:
@@ -216,8 +218,8 @@ def wheel(payload: bytes, prefix: str, expected: dict[str, bytes], scripts: dict
         entry.read_string(contents[info + "entry_points.txt"].decode())
         require(
             not entry.defaults()
-            and entry.sections() == ["console_scripts"]
-            and dict(entry["console_scripts"]) == scripts,
+            and set(entry.sections()) == set(scripts)
+            and all(dict(entry[group]) == targets for group, targets in scripts.items()),
             "unexpected wheel entry points",
         )
     rows = list(csv.reader(io.StringIO(contents[info + "RECORD"].decode())))
@@ -254,7 +256,12 @@ def verify(root: Path, dist: Path, tag: str | None = None) -> None:
     source_bytes, wheel_bytes = distribution(tar), distribution(whl)
     egg = ("src/" if cli else "") + slug + ".egg-info/"
     metadata = {"PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt"}
-    scripts = tomllib.loads(files["pyproject.toml"].decode())["project"].get("scripts", {})
+    project = tomllib.loads(files["pyproject.toml"].decode())["project"]
+    scripts = {
+        group: project[key]
+        for group, key in (("console_scripts", "scripts"), ("gui_scripts", "gui-scripts"))
+        if project.get(key)
+    }
     if scripts:
         metadata.add("entry_points.txt")
     sidecars = {"PKG-INFO", "setup.cfg"} | {egg + n for n in metadata}

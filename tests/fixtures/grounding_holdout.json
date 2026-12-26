@@ -1,0 +1,146 @@
+[
+  {
+    "text": "灰度网关收到重复回调时，按订单流水号去重，缓存保留十五分钟。",
+    "exact": "重复回调",
+    "paraphrase": "同一笔交易通知又送达，要用哪个字段过滤？",
+    "negative": "灰度网关收到重复回调时，给调用方返回哪个状态码？"
+  },
+  {
+    "text": "The nightly simulator build pins the Rust compiler to the version in toolchain.toml.",
+    "exact": "simulator build",
+    "paraphrase": "每晚打包仿真器从哪份文件选取编译器版本？",
+    "negative": "Who approves a Rust compiler update for the nightly simulator build?"
+  },
+  {
+    "text": "车间的扫码枪断网后把收货记录暂存到设备，连接恢复再按时间顺序补传。",
+    "exact": "扫码枪断网",
+    "paraphrase": "离线签收的数据重新联网时怎么上传？",
+    "negative": "扫码枪断网时最多能暂存几条收货记录？"
+  },
+  {
+    "text": "冰箱控制板的看门狗只在温度采样和压缩机巡检都完成后复位。",
+    "exact": "看门狗",
+    "paraphrase": "Which two checks must finish before the refrigerator controller resets its watchdog?",
+    "negative": "冰箱控制板的看门狗超时后连续重启几次会停机？"
+  },
+  {
+    "text": "地铁站台广播上线前必须先在末班车后做一轮静音联调。",
+    "exact": "静音联调",
+    "paraphrase": "新站台语音系统什么时候可以开始无声联测？",
+    "negative": "地铁站台广播做完静音联调后由哪个部门签字？"
+  },
+  {
+    "text": "在语音合成服务里，德语缩略词词典更新只需重载词典进程，不用重启推理节点。",
+    "exact": "德语缩略词词典",
+    "paraphrase": "修订德文简写的读音后如何让变更生效？",
+    "negative": "语音合成服务从哪个外部网站获取德语缩略词词典？"
+  },
+  {
+    "text": "The archive importer accepts UTF-8 filenames and keeps the original letter case.",
+    "exact": "archive importer",
+    "paraphrase": "Does ingesting a zipped archive preserve uppercase file names?",
+    "negative": "What maximum filename length does the archive importer accept?"
+  },
+  {
+    "text": "排班程序把跨午夜的夜班归在开班当天，结算和统计都遵循这个口径。",
+    "exact": "跨午夜",
+    "paraphrase": "昨天晚上开工、今早下班的班次算哪一天？",
+    "negative": "排班程序如何计算跨午夜的夜班津贴？"
+  },
+  {
+    "text": "对干旱样地的叶绿素读数，每株取三片成熟叶的中位数。",
+    "exact": "叶绿素读数",
+    "paraphrase": "同一棵植物的多次色素测量怎样汇总？",
+    "negative": "干旱样地的叶绿素读数由哪一型号的仪器采集？"
+  },
+  {
+    "text": "The sediment dating study excludes shells with visible surface erosion from the calibration set.",
+    "exact": "sediment dating",
+    "paraphrase": "沉积物年代测定时哪类贝壳不能拿来做标定？",
+    "negative": "What fraction of shells was removed from the sediment dating study?"
+  },
+  {
+    "text": "微流控芯片上的气泡会影响计数，因此拍摄前将缓冲液真空脱气十分钟。",
+    "exact": "真空脱气",
+    "paraphrase": "为避免成像时的小气泡干扰，预先怎样处理溶液？",
+    "negative": "微流控芯片的缓冲液真空脱气时维持多大压强？"
+  },
+  {
+    "text": "脑电实验的眨眼伪迹由两名标注员独立圈选，分歧交给第三人复核。",
+    "exact": "眨眼伪迹",
+    "paraphrase": "两位研究员对眼部运动噪声标注意见不一，谁来裁决？",
+    "negative": "脑电实验中眨眼伪迹的标注员一致性系数是多少？"
+  },
+  {
+    "text": "夜间授粉实验把红外相机固定在花序北侧，镜头朝南。",
+    "exact": "花序北侧",
+    "paraphrase": "Which way should the camera face when filming nocturnal pollinators?",
+    "negative": "夜间授粉实验的红外相机每秒记录几帧？"
+  },
+  {
+    "text": "稿件中的海浪谱图按有效波高从低到高排列，图注统一给出观测时长。",
+    "exact": "海浪谱图",
+    "paraphrase": "论文里几幅波浪频谱是按什么指标排序的？",
+    "negative": "稿件中的海浪谱图使用哪套配色方案？"
+  },
+  {
+    "text": "For the isotope experiment, store the blank and the reference solution on separate shelves.",
+    "exact": "reference solution",
+    "paraphrase": "How do we keep control liquids apart for isotope measurements?",
+    "negative": "What is the concentration of the reference solution in the isotope experiment?"
+  },
+  {
+    "text": "古籍字形识别的测试集按整本书划分，同一本里的页面不能分到训练集。",
+    "exact": "古籍字形识别",
+    "paraphrase": "分配古书扫描页时怎样避免训练和评测样本同源？",
+    "negative": "古籍字形识别的测试集收录了多少册善本？"
+  },
+  {
+    "text": "每周四闭馆前，陶艺室把没上釉的杯子移到靠窗木架。",
+    "exact": "靠窗木架",
+    "paraphrase": "周四打烊时素坯杯应该放哪儿？",
+    "negative": "陶艺室靠窗木架每层最多能放几个没上釉的杯子？"
+  },
+  {
+    "text": "On ferry days, collect the bicycle ticket at the blue kiosk beside the pier.",
+    "exact": "bicycle ticket",
+    "paraphrase": "坐船带自行车在哪里领票？",
+    "negative": "How much does the bicycle ticket cost on ferry days?"
+  },
+  {
+    "text": "合唱团换气练习从副歌开始，指挥用抬起左手的动作提示吸气。",
+    "exact": "换气练习",
+    "paraphrase": "排练时看到什么手势才该吸一口气？",
+    "negative": "合唱团换气练习的节拍器每分钟设多少拍？"
+  },
+  {
+    "text": "阳台上的迷迭香只在表层土壤干透时浇水，浇到盆底有少量水流出为止。",
+    "exact": "迷迭香",
+    "paraphrase": "How can I tell when the rosemary on the balcony needs watering?",
+    "negative": "阳台上的迷迭香每月要施几次肥？"
+  },
+  {
+    "text": "面包店周末的预订取货走后门，纸袋上写的是取货编号。",
+    "exact": "预订取货",
+    "paraphrase": "周日拿提前订好的面包，该从哪里进店？",
+    "negative": "面包店周末的预订取货最晚几点结束？"
+  },
+  {
+    "text": "家庭相册里翻拍的老照片按原始拍摄年代分组，年代不详的放进待考证册。",
+    "exact": "待考证册",
+    "paraphrase": "不知道哪年拍的旧相片扫描件归到哪里？",
+    "negative": "家庭相册里翻拍的老照片用多高分辨率保存？"
+  },
+  {
+    "text": "At the climbing gym, return rented shoes to the baskets below the stairs.",
+    "exact": "rented shoes",
+    "paraphrase": "Where should I drop off borrowed footwear after bouldering?",
+    "negative": "Does the climbing gym charge a deposit for rented shoes?"
+  },
+  {
+    "text": "如果郊游当天遇到暴雨，读书会改到社区图书馆二楼的阅览室举行。",
+    "exact": "社区图书馆",
+    "paraphrase": "天气太差没法去户外时大家在哪儿共读？",
+    "negative": "暴雨改到社区图书馆后，读书会几点开始？"
+  }
+]

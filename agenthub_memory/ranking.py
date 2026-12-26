@@ -3,9 +3,10 @@
 import math
 import tomllib
 import unicodedata
-from dataclasses import dataclass, fields
+from collections.abc import Sequence
+from dataclasses import dataclass, fields, replace
 from pathlib import Path
-from typing import Protocol, Sequence
+from typing import Protocol
 
 from .pool import terms
 
@@ -21,6 +22,9 @@ class RetrievalPolicy:
     minimum_score: float = 0.56
     lexical_weight: float = 0.10
     score_window: float = 0.14
+    cache_entries: int = 512
+    cache_bytes: int = 16 * 1024 * 1024
+    encoder_manifest: str | None = None
 
     def __post_init__(self):
         if (
@@ -32,6 +36,15 @@ class RetrievalPolicy:
             value = getattr(self, name)
             if type(value) not in (int, float) or not 0 <= value <= 1:
                 raise ValueError(f"{name} must be a number in 0..1")
+        for name in ("cache_entries", "cache_bytes"):
+            value = getattr(self, name)
+            if type(value) is not int or value < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
+        name = self.encoder_manifest
+        if name is not None and (
+            not isinstance(name, str) or not name.strip() or "\0" in name
+        ):
+            raise ValueError("encoder_manifest must be a local TOML filename")
 
     @classmethod
     def load(cls, path: Path | None):
@@ -44,7 +57,13 @@ class RetrievalPolicy:
         options = data["retrieval"]
         if options.keys() - {f.name for f in fields(cls)}:
             raise ValueError("unknown retrieval option")
-        return cls(**options)
+        policy = cls(**options)
+        if policy.encoder_manifest is not None:
+            policy = replace(
+                policy,
+                encoder_manifest=str(path.absolute().parent / policy.encoder_manifest),
+            )
+        return policy
 
 
 def normalize(text):

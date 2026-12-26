@@ -37,6 +37,8 @@ def main():
         "--semantic", action="store_true", help="use local hybrid retrieval for recall or serve"
     )
     p.add_argument("--retrieval-config", type=Path, help="ranking policy TOML for --semantic")
+    p.add_argument("--grounded", action="store_true", help="withhold conflicting or insufficient local recall")
+    p.add_argument("--evidence-config", type=Path, help="evidence selection TOML, requires --grounded")
     p.add_argument(
         "--workspace",
         action="store_true",
@@ -103,6 +105,14 @@ def main():
         else:
             q.add_argument("--offset", type=int, default=0)
     a = p.parse_args()
+    evidence = None
+    if a.evidence_config and not a.grounded:
+        p.error("--evidence-config requires --grounded")
+    if a.grounded:
+        if a.op not in ("recall", "serve") or a.client == "chatgpt":
+            p.error("--grounded supports local recall and serve only")
+        from .grounding import EvidencePolicy
+        evidence = EvidencePolicy.load(a.evidence_config)
     if a.retrieval_config is not None and not a.semantic:
         p.error("--retrieval-config requires --semantic")
     if a.op == "snapshot":
@@ -181,8 +191,11 @@ def main():
         from .semantic import Hybrid
 
         hybrid = Hybrid(pool, RetrievalPolicy.load(a.retrieval_config))
-        if a.op == "recall":
-            return hybrid.recall(a.query, a.limit)
+    if a.op == "recall" and evidence is not None:
+        from .grounding import select
+        return select(pool, (hybrid or pool).recall, a.query, a.limit, settings=evidence)
+    if a.op == "recall" and hybrid is not None:
+        return hybrid.recall(a.query, a.limit)
     if a.op == "codex-note":
         from .pool import codex_excerpt
 
@@ -199,7 +212,7 @@ def main():
     if a.op == "serve":
         from .server import make_server
 
-        make_server(pool, a.readonly, hybrid=hybrid).run(transport="stdio")
+        make_server(pool, a.readonly, hybrid=hybrid, evidence=evidence).run(transport="stdio")
     elif a.op == "list":
         return pool.listing(a.scope, a.offset)
     elif a.op == "approve":
