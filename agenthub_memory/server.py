@@ -38,7 +38,8 @@ def make_server(pool, readonly=False, *, cloud=False, hybrid=None, evidence=None
         """Search approved shared facts and, only if bound, this conversation. Use short keywords."""
         if evidence is not None:
             from .grounding import select
-            return select(pool, (hybrid or pool).recall, query, limit, shared_only=readonly, settings=evidence)
+            return select(pool, (hybrid or pool).recall, query, limit, shared_only=readonly,
+                          settings=evidence, matcher=getattr(hybrid, "supported", None))
         if hybrid is not None:
             return hybrid.recall(query, limit, shared_only=readonly)
         return pool.recall(query, limit, shared_only=readonly, cloud=cloud)

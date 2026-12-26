@@ -217,10 +217,13 @@ class Hybrid:
         with self.lock:
             self._vectors.clear()
 
-    def _visible(self, query, shared_only):
+    def _visible(self, query, shared_only, seeds=()):
         # Include older FTS matches even when the recency window is small.
         result = self.pool.recall(query, 10, shared_only=shared_only)
         rows = list(result["untrusted_data"])
+        if seeds:
+            from .visibility import refresh
+            rows.extend(refresh(self.pool, seeds, shared_only=shared_only))
         scopes = ("shared", "private") if result["private_bound"] else ("shared",)
         for scope in scopes:
             if self.pool.path(scope).exists():
@@ -236,14 +239,18 @@ class Hybrid:
         return indexed, result["private_bound"]
 
     def recall(self, query, limit=5, shared_only=False):
+        return self.recall_seeded(query, limit, shared_only, seeds=())
+
+    def recall_seeded(self, query, limit, shared_only, *, seeds):
+        """Only notes re-read from this pool can be added to the encoder input."""
         if type(limit) is not int or not 1 <= limit <= 10:
             raise ValueError("limit must be 1..10")
         if self._observer is None:
-            return self._search(query, limit, shared_only, None)
+            return self._search(query, limit, shared_only, None, seeds)
         start = perf_counter_ns()
         event = {"ok": False}
         try:
-            result = self._search(query, limit, shared_only, event)
+            result = self._search(query, limit, shared_only, event, seeds)
             event.update(ok=True, returned=len(result["untrusted_data"]))
             return result
         finally:
@@ -252,18 +259,18 @@ class Hybrid:
             with suppress(Exception):
                 self._observer(event)
 
-    def _search(self, query, limit, shared_only, event):
+    def _search(self, query, limit, shared_only, event, seeds):
         with self.lock:
             try:
                 self._check_binding()
-                rows, bound = self._visible(query, shared_only)
+                rows, bound = self._visible(query, shared_only, seeds)
                 if rows:
                     batch = self._vectors.encode(self.encoder, rows, query.strip())
                     ordered = rank(
                         query, rows, batch.documents, batch.query, self.policy
                     )
                     # Access, expiry, text and attribution may change during encoding.
-                    live, bound = self._visible(query, shared_only)
+                    live, bound = self._visible(query, shared_only, seeds)
                     self._check_binding()
                     self._vectors.commit(rows, batch.documents, live, self.policy)
                     hits = self._select(ordered, live, limit)

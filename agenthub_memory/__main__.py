@@ -39,6 +39,9 @@ def main():
     p.add_argument("--retrieval-config", type=Path, help="ranking policy TOML for --semantic")
     p.add_argument("--grounded", action="store_true", help="withhold conflicting or insufficient local recall")
     p.add_argument("--evidence-config", type=Path, help="evidence selection TOML, requires --grounded")
+    p.add_argument("--history", action="store_true", help="age-neutral lookup over the local archive")
+    p.add_argument("--history-config", type=Path, help="history TOML, requires --history")
+    p.add_argument("--lexicon", type=Path, help="local multilingual concept TOML")
     p.add_argument(
         "--workspace",
         action="store_true",
@@ -105,6 +108,10 @@ def main():
         else:
             q.add_argument("--offset", type=int, default=0)
     a = p.parse_args()
+    if a.history_config and not a.history:
+        p.error("--history-config requires --history")
+    if (a.history or a.lexicon) and (a.op not in ("recall", "serve") or a.client == "chatgpt"):
+        p.error("--history and --lexicon support local recall and serve only")
     evidence = None
     if a.evidence_config and not a.grounded:
         p.error("--evidence-config requires --grounded")
@@ -191,9 +198,16 @@ def main():
         from .semantic import Hybrid
 
         hybrid = Hybrid(pool, RetrievalPolicy.load(a.retrieval_config))
+    if a.history:
+        from .history import History, HistoryPolicy
+        hybrid = History(pool, hybrid, policy=HistoryPolicy.load(a.history_config))
+    if a.lexicon:
+        from .multilingual import Lexicon, Multilingual
+        hybrid = Multilingual(pool, Lexicon.load(a.lexicon), engine=hybrid)
     if a.op == "recall" and evidence is not None:
         from .grounding import select
-        return select(pool, (hybrid or pool).recall, a.query, a.limit, settings=evidence)
+        return select(pool, (hybrid or pool).recall, a.query, a.limit, settings=evidence,
+                      matcher=getattr(hybrid, "supported", None))
     if a.op == "recall" and hybrid is not None:
         return hybrid.recall(a.query, a.limit)
     if a.op == "codex-note":

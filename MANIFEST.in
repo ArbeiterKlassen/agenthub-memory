@@ -21,3 +21,6 @@ include tests/test_snapshot.py tests/test_vault.py tests/test_ranking.py
 include tests/fixtures/retrieval_holdout.json
 include tests/fixtures/grounding_holdout.json tests/test_grounding.py tests/test_vector_cache.py
 include tests/stdio.py
+include agenthub_memory/history.py agenthub_memory/visibility.py agenthub_memory/multilingual.py
+include tests/test_history.py tests/test_multilingual.py tests/longitudinal.py
+include docs/history.md docs/multilingual.md docs/longitudinal.md

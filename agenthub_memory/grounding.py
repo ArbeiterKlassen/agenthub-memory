@@ -145,7 +145,7 @@ def inspect_candidates(pool, result):
     return "candidate"
 
 
-def select(pool, recall, query, limit=5, *, shared_only=False, settings=None):
+def select(pool, recall, query, limit=5, *, shared_only=False, settings=None, matcher=None):
     pool.require_local()
     if type(limit) is not int or not 1 <= limit <= 10:
         raise ValueError("limit must be 1..10")
@@ -155,7 +155,8 @@ def select(pool, recall, query, limit=5, *, shared_only=False, settings=None):
     status = inspect_candidates(pool, result) if rows else "empty"
     selected = []
     if status == "candidate":
-        selected = [r for r in rows if supported(query, r["text"], settings)]
+        check = matcher or supported
+        selected = [r for r in rows if check(query, r["text"], settings)]
         if not selected:
             status = "insufficient"
     return {**result, "untrusted_data": selected, "evidence_status": status}
